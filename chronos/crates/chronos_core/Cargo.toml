@@ -1,0 +1,8 @@
+[package]
+name = "chronos_core"
+version = "0.1.0"
+edition = "2021"
+description = "Chronos City deterministic simulation core — zero external deps, pure std."
+
+[dependencies]
+# Intentionally none. The core must build offline and stay deterministic.

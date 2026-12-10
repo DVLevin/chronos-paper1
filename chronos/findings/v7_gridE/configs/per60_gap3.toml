@@ -1,0 +1,99 @@
+# v6 Stage D — patch refugia + FADE-IN WARMUP (D-041 robustness fix).
+# Dead bands start soft (0.5, survivable everywhere) and harden to 0.2 over 20k ticks, so every
+# seed clears establishment then the barrier hardens to drive divergence — without per-seed tuning.
+# Base = exp_v6_patch.toml geometry (period 60, gap 6); only the [v6] block matters.
+
+[world]
+width = 200
+height = 150
+region_cols = 10
+region_rows = 8
+initial_cells = 600
+pop_cap = 9000
+max_age = 3000
+
+[movement]
+max_speed = 0.45
+move_cost = 0.012
+
+[metabolism]
+basal_cost = 0.018
+brain_cost = 0.0010
+photo_gain = 0.22
+eat_gain = 0.80
+start_energy = 0.5
+energy_cap = 1.5
+act_threshold = 0.3
+
+[predation]
+surface_exp = 0.667
+volume_exp = 1.5
+size_adv_k = 0.8
+weapon_cost = 1.2
+membrane_cost = 1.5
+attack_cost = 0.015
+escape_k = 1.5
+predation_sharpness = 3.0
+p_max = 0.95
+lean_hunting = 0.6
+plasticity_cost = 0.004
+
+adhere_threshold = 0.12
+bind_tol = 0.15
+bond_radius = 2.0
+bond_rest = 1.0
+bond_break_len = 4.0
+bond_cohesion = 0.15
+bond_pool_rate = 0.15
+adhesion_cost = 0.02
+max_bonds = 6
+cluster_defense_share = 0.35
+cluster_defense_cap = 1.0
+cluster_overpower_k = 0.35
+cluster_overpower_cap = 2.0
+propagule_size = 12
+
+carrion_struct = 0.06
+carrion_decay = 0.05
+carrion_cap = 3.0
+scavenge_gain = 0.4
+carrion_risk = 0.5
+carrion_gut_k = 1.5
+
+kin_threshold = 0.25
+kin_share = 0.05
+teach_gain = 0.2
+
+[reproduction]
+mate_cost = 0.20
+
+[hazards]
+hazard_damage = 0.02
+n_hazards = 4
+hazard_radius = 16.0
+
+[evolution]
+year_len = 1500
+species_dist = 0.45
+species_every = 300
+sample_every = 200
+
+[v6]
+patch_mode = 1
+patch_period = 60
+patch_gap = 3
+patch_edge = 3
+patch_dead_food = 0.2          # hardened target
+patch_warmup = 20000           # ramp length
+patch_dead_food_start = 0.5    # soft start → survivable everywhere
+
+# body-axis lever: bigger = senses farther (the audit's missing size→perception coupling)
+size_perception_k = 1.0
+
+# v7 viability floors (paper §4.2, D-059). Pure reporting — the world hash is unaffected, verified
+# against both anchors. Set HERE rather than as a code default so that running the paper's own
+# config reproduces the paper's own verdicts: a mode count is only interpretable if the trait
+# distribution has absolute spread and the sample can support the fit. The healthy phase carries
+# spread ~0.17 and the collapsed phase ~0.0016, so 0.02 sits in the empty gap between the regimes.
+mode_spread_floor = 0.02
+mode_pop_floor = 100

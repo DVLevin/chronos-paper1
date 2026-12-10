@@ -1,0 +1,12 @@
+[package]
+name = "chronos"
+version = "0.1.0"
+edition = "2021"
+description = "Chronos City headless runner — deterministic, no rendering."
+
+[[bin]]
+name = "chronos"
+path = "src/main.rs"
+
+[dependencies]
+chronos_core = { path = "../chronos_core" }

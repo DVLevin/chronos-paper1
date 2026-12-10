@@ -1,0 +1,421 @@
+\begin{thebibliography}{55}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Abdul-Rahman} et~al.(2021){Abdul-Rahman}, {Tranchina}, and
+  {Gresham}]{Abdul-Rahman2021}
+{Abdul-Rahman}, {Tranchina}, and {Gresham}.
+\newblock Fluctuating environments maintain genetic diversity through neutral
+  fitness effects and balancing selection.
+\newblock \emph{Mol. Biol. Evol.}, 2021.
+\newblock \doi{10.1093/molbev/msab173}.
+\newblock 38(10):4362--4375.
+
+\bibitem[{Anciaux et al.} and {others}(2019)]{Anciaux2019}
+{Anciaux et al.} and {others}.
+\newblock Population persistence under high mutation rate: from evolutionary
+  rescue to lethal mutagenesis.
+\newblock \emph{Evolution}, 2019.
+\newblock \doi{10.1111/evo.13771}.
+\newblock 73(8):1517--1532. --- the mutational-meltdown alternative, tested and
+  rejected on a pre-registered read in §5.6.
+
+\bibitem[{Baptestini} et~al.(2009){Baptestini}, {de Aguiar}, {Bolnick}, and
+  {Araújo}]{Baptestini2009}
+{Baptestini}, {de Aguiar}, {Bolnick}, and {Araújo}.
+\newblock The shape of the competition and carrying capacity kernels affects
+  the likelihood of disruptive selection.
+\newblock \emph{J. Theor. Biol.}, 2009.
+\newblock \doi{10.1016/j.jtbi.2009.02.023}.
+\newblock 259(1):5--11.
+
+\bibitem[{Bedau} et~al.(1998){Bedau}, {Snyder}, and {Packard}]{Bedau1998}
+{Bedau}, {Snyder}, and {Packard}.
+\newblock A classification of long-term evolutionary dynamics.
+\newblock \emph{Artificial Life VI}, 1998.
+\newblock , 228--237. MIT Press.
+
+\bibitem[{Cai}(2022)]{Cai2022}
+{Cai}.
+\newblock Evolutionary coexistence in a metacommunity: competition-colonization
+  trade-off.
+\newblock \emph{J. Theor. Biol.}, 2022.
+\newblock \doi{10.1016/j.jtbi.2021.110944}.
+\newblock 533:110944. --- intermediate disturbance as a condition for branching
+  in patchy habitat.
+
+\bibitem[{Castledine} et~al.(2024){Castledine}, {Padfield}, and
+  {Buckling}]{Castledine2024}
+{Castledine}, {Padfield}, and {Buckling}.
+\newblock Estimates of community stability using the invasion criterion are
+  robust across levels of invader species richness.
+\newblock \emph{bioRxiv}, 2024.
+\newblock \doi{10.1101/2024.04.18.590097}.
+
+\bibitem[{Chan}(2019)]{Chan2019}
+{Chan}.
+\newblock Lenia: Biology of artificial life.
+\newblock \emph{Complex Systems}, 2019.
+\newblock 28(3):251--286.
+
+\bibitem[{Chan}(2023)]{Chan2023}
+{Chan}.
+\newblock Towards large-scale simulations of open-ended evolution in continuous
+  cellular automata.
+\newblock \emph{GECCO '23 Companion}, 2023.
+\newblock \doi{10.1145/3583133.3590670}.
+\newblock , 127--130. --- independent report of convergence to domination by
+  fast-expanding patterns in large-scale Lenia; the abstract says the runs "go
+  through a phase of diversity and creativity, gradually converge to domination
+  by fast expanding patterns", so cite it as convergence-to-domination rather
+  than "monoculture" (§1).
+
+\bibitem[{Channon}(2006)]{Channon2006}
+{Channon}.
+\newblock Unbounded evolutionary dynamics in a system of agents that actively
+  process and transform their environment.
+\newblock \emph{Genetic Programming and Evolvable Machines}, 2006.
+\newblock \doi{10.1007/s10710-006-9009-3}.
+\newblock 7(3):253--281.
+
+\bibitem[{Channon}(2019)]{Channon2019}
+{Channon}.
+\newblock Maximum individual complexity is indefinitely scalable in geb.
+\newblock \emph{Artificial Life}, 2019.
+\newblock \doi{10.1162/artl_a_00285}.
+\newblock 25(2):134--144.
+
+\bibitem[{Channon}(2024)]{Channon2024}
+{Channon}.
+\newblock A procedure for testing for tokyo type 1 open-ended evolution.
+\newblock \emph{Artificial Life}, 2024.
+\newblock 30(3). (2024 OEE special issue.).
+
+\bibitem[{Chesson}(2000)]{Chesson2000}
+{Chesson}.
+\newblock Mechanisms of maintenance of species diversity.
+\newblock \emph{Annu. Rev. Ecol. Syst.}, 2000.
+\newblock \doi{10.1146/annurev.ecolsys.31.1.343}.
+\newblock 31:343--366.
+
+\bibitem[{Christie} and {Searle}(2023)]{Christie2023}
+{Christie} and {Searle}.
+\newblock Negative frequency dependent selection unites ecology and evolution.
+\newblock \emph{Ecology \& Evolution}, 2023.
+\newblock \doi{10.1002/ece3.10327}.
+\newblock 13(7):e10327.
+
+\bibitem[{Cooper} and {Ofria}(2003)]{Cooper2003}
+{Cooper} and {Ofria}.
+\newblock Evolution of stable ecosystems in populations of digital organisms.
+\newblock \emph{Artificial Life VIII}, 2003.
+\newblock (Proc. of the 2002 conf., Sydney), 227--232. MIT Press.
+
+\bibitem[{de Pinho} and {Sinapayen}(2026)]{Anon2026}
+{de Pinho} and {Sinapayen}.
+\newblock A speciation simulation that partly passes open-endedness tests,
+  2026.
+
+\bibitem[{Derets} and {Nehaniv}(2024)]{Derets2024}
+{Derets} and {Nehaniv}.
+\newblock Survival and evolutionary adaptation of populations under disruptive
+  habitat change.
+\newblock \emph{Artificial Life}, 2024.
+\newblock \doi{10.1162/artl_a_00457}.
+\newblock 31(1):106--123.
+
+\bibitem[{Dieckmann} and {Doebeli}(1999)]{Dieckmann1999}
+{Dieckmann} and {Doebeli}.
+\newblock On the origin of species by sympatric speciation.
+\newblock \emph{Nature}, 1999.
+\newblock \doi{10.1038/22521}.
+\newblock 400(6742):354--357.
+
+\bibitem[{Doebeli} and {Dieckmann}(2000)]{Doebeli2000}
+{Doebeli} and {Dieckmann}.
+\newblock Evolutionary branching and sympatric speciation caused by different
+  types of ecological interactions.
+\newblock \emph{Am. Nat.}, 2000.
+\newblock \doi{10.1086/303417}.
+\newblock 156(S4):S77--S101.
+
+\bibitem[{Dolson} and {Ofria}(2021)]{Dolson2021}
+{Dolson} and {Ofria}.
+\newblock Digital evolution for ecology research: A review.
+\newblock \emph{Front. Ecol. Evol.}, 2021.
+\newblock \doi{10.3389/fevo.2021.750779}.
+\newblock 9:750779.
+
+\bibitem[{Dolson} et~al.(2019){Dolson}, {Vostinar}, {Wiser}, and
+  {Ofria}]{Dolson2019}
+{Dolson}, {Vostinar}, {Wiser}, and {Ofria}.
+\newblock The modes toolbox.
+\newblock \emph{Artificial Life}, 2019.
+\newblock \doi{10.1162/artl_a_00280}.
+\newblock 25(1):50--73.
+
+\bibitem[{Erez et al.} and {others}(2020)]{Erez2020}
+{Erez et al.} and {others}.
+\newblock Nutrient levels and trade-offs control diversity in a serial dilution
+  ecosystem.
+\newblock \emph{eLife}, 2020.
+\newblock \doi{10.7554/eLife.57790}.
+\newblock 9:e57790. --- supply \emph{regime}, not level alone, controls
+  diversity (§5.4's ridge).
+
+\bibitem[{Geritz} et~al.(1998){Geritz}, {Kisdi}, {Meszéna}, and
+  {Metz}]{Geritz1998}
+{Geritz}, {Kisdi}, {Meszéna}, and {Metz}.
+\newblock Evolutionarily singular strategies and the adaptive growth and
+  branching of the evolutionary tree.
+\newblock \emph{Evol. Ecol.}, 1998.
+\newblock \doi{10.1023/A:1006554906681}.
+\newblock 12(1):35--57.
+
+\bibitem[{Grainger} et~al.(2019){Grainger}, {Levine}, and
+  {Gilbert}]{Grainger2019}
+{Grainger}, {Levine}, and {Gilbert}.
+\newblock The invasion criterion: a common currency for ecological research.
+\newblock \emph{TREE}, 2019.
+\newblock \doi{10.1016/j.tree.2019.05.007}.
+\newblock 34(10):925--935.
+
+\bibitem[{Hart} et~al.(2018){Hart}, {Freckleton}, and {Levine}]{Hart2018}
+{Hart}, {Freckleton}, and {Levine}.
+\newblock How to quantify competitive ability.
+\newblock \emph{J. Ecol.}, 2018.
+\newblock \doi{10.1111/1365-2745.12954}.
+\newblock 106(5):1902--1909.
+
+\bibitem[{Hartigan} and {Hartigan}(1985)]{Hartigan1985}
+{Hartigan} and {Hartigan}.
+\newblock The dip test of unimodality.
+\newblock \emph{Ann. Statist.}, 1985.
+\newblock \doi{10.1214/aos/1176346577}.
+\newblock 13(1):70--84.
+
+\bibitem[{Hauert} and {Doebeli}(2021)]{Hauert2021}
+{Hauert} and {Doebeli}.
+\newblock Spatial social dilemmas promote diversity.
+\newblock \emph{PNAS}, 2021.
+\newblock \doi{10.1073/pnas.2105252118}.
+\newblock 118(42):e2105252118. --- adaptive dynamics for structured
+  populations; the reason §2.4 declines the well-mixed "iff".
+
+\bibitem[{Hickinbotham}(2023)]{Hickinbotham2023}
+{Hickinbotham}.
+\newblock Drivers of replicator organisation in the nanopond artificial
+  chemistry.
+\newblock \emph{GECCO '23 Companion}, 2023.
+\newblock \doi{10.1145/3583133.3590572}.
+\newblock , 147--150.
+
+\bibitem[{Hillaert et al.} and {others}(2018)]{Hillaert2018}
+{Hillaert et al.} and {others}.
+\newblock Size-dependent movement explains why bigger is better in fragmented
+  landscapes.
+\newblock \emph{Ecol. Evol.}, 2018.
+\newblock \doi{10.1002/ece3.4524}.
+\newblock 8(22):10754--10767.
+
+\bibitem[{Hintze}(2019)]{Hintze2019}
+{Hintze}.
+\newblock Open-endedness for the sake of open-endedness.
+\newblock \emph{Artificial Life}, 2019.
+\newblock \doi{10.1162/artl_a_00293}.
+\newblock 25(2):198--206.
+
+\bibitem[{Inamine et al.} and {others}(2022)]{Inamine2022}
+{Inamine et al.} and {others}.
+\newblock Pulse and press disturbances have different effects on transient
+  community dynamics.
+\newblock \emph{Am. Nat.}, 2022.
+\newblock \doi{10.1086/720618}.
+\newblock 200(4):571--583.
+
+\bibitem[{Kumar et al.} and {others}(2025)]{Kumar2025}
+{Kumar et al.} and {others}.
+\newblock Automating the search for artificial life with foundation models.
+\newblock \emph{Artificial Life}, 2025.
+\newblock \doi{10.1162/artl.a.8}.
+\newblock 31(3):368--396.
+
+\bibitem[{Lenski} et~al.(2003){Lenski}, {Ofria}, {Pennock}, and
+  {Adami}]{Lenski2003}
+{Lenski}, {Ofria}, {Pennock}, and {Adami}.
+\newblock The evolutionary origin of complex features.
+\newblock \emph{Nature}, 2003.
+\newblock \doi{10.1038/nature01568}.
+\newblock 423:139--144.
+
+\bibitem[{Li et al.} and {others}(2020)]{Li2020}
+{Li et al.} and {others}.
+\newblock Modeling microbial metabolic trade-offs in a chemostat.
+\newblock \emph{PLOS Comput. Biol.}, 2020.
+\newblock \doi{10.1371/journal.pcbi.1008156}.
+\newblock 16(8):e1008156. --- self-generated frequency dependence with no
+  spatial barrier.
+
+\bibitem[{Lorantos} and {Spector}(2025)]{Lorantos2025}
+{Lorantos} and {Spector}.
+\newblock Adaptive exploration in lenia with intrinsic multi-objective ranking,
+  2025.
+
+\bibitem[{Luo et al.} and {others}(2019)]{Luo2019}
+{Luo et al.} and {others}.
+\newblock Examining community stability in the face of mass extinction in
+  communities of digital organisms.
+\newblock \emph{Artificial Life}, 2019.
+\newblock \doi{10.1162/artl_a_00272}.
+\newblock 24(4):250--276. --- pulse vs press extinction in digital organisms.
+
+\bibitem[{MacArthur} and {Wilson}(1967)]{MacArthur1967}
+{MacArthur} and {Wilson}.
+\newblock \emph{The Theory of Island Biogeography.} princeton univ, 1967.
+\newblock Press.
+
+\bibitem[{Moreno} et~al.(2025){Moreno}, {Rodriguez-Papa}, and
+  {Dolson}]{Moreno2025}
+{Moreno}, {Rodriguez-Papa}, and {Dolson}.
+\newblock Ecology, spatial structure, and selection pressure induce strong
+  signatures in phylogenetic structure.
+\newblock \emph{Artificial Life}, 2025.
+\newblock \doi{10.1162/artl_a_00470}.
+\newblock 31(2):129--152. --- the nearest recent methodological neighbour;
+  differentiated in §2.3.
+
+\bibitem[{Ofria} and {Wilke}(2004)]{Ofria2004}
+{Ofria} and {Wilke}.
+\newblock Avida: a software platform for research in computational evolutionary
+  biology.
+\newblock \emph{Artificial Life}, 2004.
+\newblock \doi{10.1162/106454604773563612}.
+\newblock 10(2):191--229.
+
+\bibitem[{Packard} and {McCaskill}(2024)]{Packard2024b}
+{Packard} and {McCaskill}.
+\newblock Open-endedness in genelife.
+\newblock \emph{Artificial Life}, 2024.
+\newblock \doi{10.1162/artl_a_00426}.
+\newblock 30(3):356--389.
+
+\bibitem[{Packard} et~al.(2024){Packard}, {Bedau}, and {others}]{Packard2024}
+{Packard}, {Bedau}, and {others}.
+\newblock Editorial introduction to the 2024 special issue on open-ended
+  evolution.
+\newblock \emph{Artificial Life}, 2024.
+\newblock \doi{10.1162/artl_e_00445}.
+\newblock 30(3):300--.
+
+\bibitem[{Pattee} and {Sayama}(2019)]{Pattee2019}
+{Pattee} and {Sayama}.
+\newblock Evolved open-endedness, not open-ended evolution.
+\newblock \emph{Artificial Life}, 2019.
+\newblock \doi{10.1162/artl_a_00276}.
+\newblock 25(1):4--8.
+
+\bibitem[{Pianka}(1970)]{Pianka1970}
+{Pianka}.
+\newblock On r- and k-selection.
+\newblock \emph{Am. Nat.}, 1970.
+\newblock \doi{10.1086/282697}.
+\newblock 104(940):592--597.
+
+\bibitem[{Plantec et al.} and {others}(2025)]{Plantec2025}
+{Plantec et al.} and {others}.
+\newblock Flow-lenia: Emergent evolutionary dynamics in mass conservative
+  continuous cellular automata.
+\newblock \emph{Artificial Life}, 2025.
+\newblock \doi{10.1162/artl_a_00471}.
+\newblock 31(2):228--248.
+
+\bibitem[{Ray}(1991)]{Ray1991}
+{Ray}.
+\newblock An approach to the synthesis of life.
+\newblock \emph{Artificial Life II}, 1991.
+\newblock , 371--408. Addison-Wesley.
+
+\bibitem[{Ray}(1994)]{Ray1994}
+{Ray}.
+\newblock An evolutionary approach to synthetic biology.
+\newblock \emph{Artificial Life}, 1994.
+\newblock \doi{10.1162/artl.1994.1.1_2.179}.
+\newblock 1(1\_2):179--209.
+
+\bibitem[{Reznick} et~al.(2002){Reznick}, {Bryant}, and {Bashey}]{Reznick2002}
+{Reznick}, {Bryant}, and {Bashey}.
+\newblock r- and k-selection revisited.
+\newblock \emph{Ecology}, 2002.
+\newblock \doi{10.2307/3071970}.
+\newblock 83(6):1509--1520.
+
+\bibitem[{Rueffler} et~al.(2006){Rueffler}, {Van Dooren}, {Leimar}, and
+  {Abrams}]{Rueffler2006}
+{Rueffler}, {Van Dooren}, {Leimar}, and {Abrams}.
+\newblock Disruptive selection and then what? \emph{TREE} 21(5):238--245, 2006.
+
+\bibitem[{Sayama}(2024)]{Sayama2024b}
+{Sayama}.
+\newblock Non-spatial hash chemistry as a minimalistic open-ended evolutionary
+  system.
+\newblock \emph{IEEE CEC 2024}, 2024.
+\newblock \doi{10.1109/cec60901.2024.10611791}.
+\newblock , 1--7.
+
+\bibitem[{Sayama} and {Nehaniv}(2024)]{Sayama2024}
+{Sayama} and {Nehaniv}.
+\newblock Self-reproduction and evolution in cellular automata: 25 years after
+  evoloops.
+\newblock \emph{Artificial Life}, 2024.
+\newblock \doi{10.1162/artl_a_00451}.
+\newblock 31(1):81--95.
+
+\bibitem[{Schreiber} et~al.(2019){Schreiber}, {Yamamichi}, and
+  {Strauss}]{Schreiber2019}
+{Schreiber}, {Yamamichi}, and {Strauss}.
+\newblock When rarity has costs: coexistence under positive
+  frequency-dependence and environmental stochasticity.
+\newblock \emph{Ecology}, 2019.
+\newblock \doi{10.1002/ecy.2664}.
+\newblock 100(7):e02664.
+
+\bibitem[{Siepielski} and {McPeek}(2010)]{Siepielski2010}
+{Siepielski} and {McPeek}.
+\newblock On the evidence for species coexistence.
+\newblock \emph{Ecology}, 2010.
+\newblock \doi{10.1890/10-0154.1}.
+\newblock 91(11):3153--3164.
+
+\bibitem[{Stanley}(2019)]{Stanley2019}
+{Stanley}.
+\newblock Why open-endedness matters.
+\newblock \emph{Artificial Life}, 2019.
+\newblock \doi{10.1162/artl_a_00294}.
+\newblock 25(3):232--235.
+
+\bibitem[{Stepney}(2025)]{Stepney2025}
+{Stepney}.
+\newblock Towards origins of virtual artificial life: an overview.
+\newblock \emph{Phil. Trans. R. Soc. B}, 2025.
+\newblock \doi{10.1098/rstb.2024.0298}.
+\newblock 380(1936):20240298.
+
+\bibitem[{Walker} and {Ofria}(2012)]{Walker2012}
+{Walker} and {Ofria}.
+\newblock Evolutionary potential is maximized at intermediate diversity levels.
+\newblock \emph{ALIFE 13}, 2012.
+\newblock \doi{10.1162/978-0-262-31050-5-ch016}.
+\newblock , 116--120.
+
+\bibitem[{Zaman} et~al.(2011){Zaman}, {Devangam}, and {Ofria}]{Zaman2011}
+{Zaman}, {Devangam}, and {Ofria}.
+\newblock Rapid host-parasite coevolution drives the production and maintenance
+  of diversity.
+\newblock \emph{GECCO '11}, 2011.
+\newblock \doi{10.1145/2001576.2001607}.
+\newblock , 219--226.
+
+\end{thebibliography}

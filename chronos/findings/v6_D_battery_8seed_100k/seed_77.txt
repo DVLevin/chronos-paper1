@@ -1,0 +1,87 @@
+rules: loaded rules/exp_v6_patch_percept.toml
+seed 77 | 200x150 toroidal | 600 cells | 80 World-DNA regions
+  tick    2000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick    4000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick    6000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick    8000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   10000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   12000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   14000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   16000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   18000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   20000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   22000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   24000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   26000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   28000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   30000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   32000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   34000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   36000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   38000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   40000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   42000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   44000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   46000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   48000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   50000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   52000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   54000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   56000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   58000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   60000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   62000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   64000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   66000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   68000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   70000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   72000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   74000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   76000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   78000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   80000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   82000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   84000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   86000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   88000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   90000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   92000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   94000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   96000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick   98000 | pop     0 | species   0 | max-brain   0 | predations      48
+  tick  100000 | pop     0 | species   0 | max-brain   0 | predations      48
+
+=== final ===
+population      0
+species         0
+max brain size  0
+predations      48
+trophic (fed this tick)  producers 0 | predators 0 | scavengers 0 | idle 0
+mean size       0.000  (genotype birth baseline — the master axis)
+mean realized   0.000  (somatic body within life; spread |realized−birth| 0.000)
+grow-wired frac 0.000  (cells with an active OUT_GROW node → decline-ability readout)
+mean attack     0.000  (evolved predatory weaponry)
+mean membrane   0.000  (evolved defense)
+mean learning   0.000  (within-life plasticity gene; >baseline ⇒ learning pays)
+integration Λ   0.000 mean · 0.000 peak  (Φ-proxy: 0=independent, 1=coordinated unit)
+mimicry index   0.000  (cross-lineage colour-kin: 0=tags honest, →1=mimicry/convergence)
+multicellularity 0.0% bonded · mean cluster 0.0 · largest 0 · mean adhesion gene -0.000  (affordance D)
+structural Σ    0.000 mean · 0.000 peak  · propagules shed 0  (D3: the sessile-organism detector)
+motility        -0.0000 mean |v|  ·  migration mean 0.00 / MAX 0.0 dist-from-birth  ·  age mean 0 / max 0  (v5: turnover-bias check)
+sensorium       0.00 senses/cell · 0% sighted · fields[en 0 carr 0 occ 0 tox 0]  (v5/G1b: evolved FREE receptors)
+  temporal      0% of senses carry memory · mean tau 0.000 (~0-tick timescale)  (v5/G1b.2: a clock/change-detector?)
+radiation (D)   species 0  ·  attack σ 0.000  size σ 0.000  brain σ 0.00  (>1 species + σ>0 = ≥2 coexisting body-plans)
+  two-currency  mean protein 0.000  (diet→brain: brainless autotrophs vs brainy hunters → high brain σ)
+  size hist     [                ]  range 0.00..0.00 · modes 0 · GMM-K 1 · valley 0.00  (GMM-K≥2 or modes≥2 = a BODY-plan split)
+  brain hist    [                ]  range 0..0 · modes 0 · GMM-K 1 · valley 0.00 · BC 0.000  (unimodal)
+coalescence     lineage eff 0.00 / dom 0%  ·  ecotype(behavior) eff 0.00  (lineage→1 = founder MRCA, expected; NOT the radiation metric)
+life-history(A) lifespan ratio 0.0218 (mean death age 33 / season 1500)  (≪0.03 = the r-strategist wall, F-8)
+── niche microscope (patch attribution; today bands World-DNA richness, later {sun/prey/dead}) ──
+  patch 0 dead  · empty
+  patch 1 edge  · empty
+  patch 2 intr  · empty
+  migration     0% crossed patch-type · |v| crossers 0.0000 vs stayers 0.0000
+  refuge test   back-half min producers 0 · min predators 0 · predators@prey-trough 0  (hunters crashed = NOT viable (N gardens, not radiation))
+world hash      e55843bc7390d405
+
+wrote 501 trait samples -> findings/v6_D_battery_8seed_100k/seed_77.csv

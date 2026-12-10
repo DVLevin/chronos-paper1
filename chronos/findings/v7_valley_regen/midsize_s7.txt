@@ -1,0 +1,11 @@
+rules: loaded rules/exp_v6_patch_percept.toml
+=== invasion assay: axis=midsize (cull MIDDLE band) ===
+warmup 40000 ticks · band [0.964,1.117] med 1.006 · pre-cull target/rest 137/227 · culled target to 7 (3.0%)
+  +  3000 ticks · target    63 · rest   234 · target frac 0.212
+  +  6000 ticks · target    44 · rest   239 · target frac 0.155
+  +  9000 ticks · target    31 · rest   402 · target frac 0.072
+  + 12000 ticks · target    28 · rest   393 · target frac 0.067
+  + 15000 ticks · target     0 · rest   472 · target frac 0.000
+wrote 15001 per-tick invasion samples -> findings/v7_valley_regen/midsize_s7.csv
+target per-capita growth -inf/tick · rest 4.88e-5/tick · target frac 0.030 -> 0.000
+VERDICT: MIDDLE went EXTINCT when rare -> a strong disruptive VALLEY (mid selected against = two real niches)

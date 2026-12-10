@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Chronos: code and data for 'A Reason to Be Rare'"
+type: software
+authors:
+  - family-names: Levin
+    given-names: Dmytro
+license: MIT
+repository-code: "https://github.com/DVLevin/chronos-paper1"
+version: "paper1-v1.0"
+date-released: "2026-12-10"
+preferred-citation:
+  type: article
+  title: "A Reason to Be Rare: Negative Frequency-Dependence as a Condition for Radiation in a Minimal Artificial Life World"
+  authors:
+    - family-names: Levin
+      given-names: Dmytro
+  year: 2026
+  notes: "arXiv preprint; identifier to be added on announcement."

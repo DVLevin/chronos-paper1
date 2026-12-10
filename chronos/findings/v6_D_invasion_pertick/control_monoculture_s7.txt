@@ -1,0 +1,11 @@
+rules: loaded rules/world.toml
+=== invasion assay: axis=size (cull low morph) ===
+warmup 40000 ticks · band [-340282346638528859811704183484516925440.000,1.304] med 1.304 · pre-cull target/rest 744/747 · culled target to 38 (4.8%)
+  +  3000 ticks · target   703 · rest   737 · target frac 0.488
+  +  6000 ticks · target   812 · rest   661 · target frac 0.551
+  +  9000 ticks · target   606 · rest   700 · target frac 0.464
+  + 12000 ticks · target  1041 · rest   392 · target frac 0.726
+  + 15000 ticks · target  1313 · rest     0 · target frac 1.000
+wrote 15001 per-tick invasion samples -> findings/v6_D_invasion_pertick/control_monoculture_s7.csv
+target per-capita growth 2.36e-4/tick · rest -inf/tick · target frac 0.048 -> 1.000
+VERDICT: rest FIXATED (rare engulfed the pop) -> NOT a stable split (drift across a static threshold) [neg-control signature]

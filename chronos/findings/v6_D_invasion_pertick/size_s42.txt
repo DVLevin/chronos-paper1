@@ -1,0 +1,11 @@
+rules: loaded rules/exp_v6_patch_percept.toml
+=== invasion assay: axis=size (cull low morph) ===
+warmup 40000 ticks · band [-340282346638528859811704183484516925440.000,1.299] med 1.299 · pre-cull target/rest 350/363 · culled target to 18 (4.7%)
+  +  3000 ticks · target   277 · rest   276 · target frac 0.501
+  +  6000 ticks · target   222 · rest   190 · target frac 0.539
+  +  9000 ticks · target   273 · rest   190 · target frac 0.590
+  + 12000 ticks · target   183 · rest   284 · target frac 0.392
+  + 15000 ticks · target   130 · rest   379 · target frac 0.255
+wrote 15001 per-tick invasion samples -> findings/v6_D_invasion_pertick/size_s42.csv
+target per-capita growth 1.32e-4/tick · rest 2.88e-6/tick · target frac 0.047 -> 0.255
+VERDICT: REBOUNDS to stable COEXISTENCE -> NEGATIVE frequency-dependence = a REAL maintained niche

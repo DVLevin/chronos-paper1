@@ -1,0 +1,87 @@
+rules: loaded rules/exp_v6_patch_percept.toml
+seed 5 | 200x150 toroidal | 600 cells | 80 World-DNA regions
+  tick    2000 | pop     3 | species   3 | max-brain  37 | predations      73
+  tick    4000 | pop  1363 | species 122 | max-brain  41 | predations     218
+  tick    6000 | pop  1815 | species 236 | max-brain  56 | predations  219569
+  tick    8000 | pop  1675 | species 129 | max-brain  65 | predations  871993
+  tick   10000 | pop   818 | species  48 | max-brain  67 | predations 1479281
+  tick   12000 | pop  1275 | species  21 | max-brain  73 | predations 1995211
+  tick   14000 | pop  1332 | species  28 | max-brain  75 | predations 2464589
+  tick   16000 | pop   878 | species  17 | max-brain  76 | predations 2927365
+  tick   18000 | pop  1479 | species   8 | max-brain  71 | predations 3444541
+  tick   20000 | pop  1581 | species   6 | max-brain  67 | predations 4062766
+  tick   22000 | pop   907 | species   6 | max-brain  68 | predations 4642358
+  tick   24000 | pop  1300 | species   3 | max-brain  70 | predations 5144915
+  tick   26000 | pop  1435 | species   3 | max-brain  72 | predations 5779030
+  tick   28000 | pop   927 | species   2 | max-brain  72 | predations 6370349
+  tick   30000 | pop  1347 | species   2 | max-brain  72 | predations 6949191
+  tick   32000 | pop  1478 | species   2 | max-brain  74 | predations 7581093
+  tick   34000 | pop   953 | species   3 | max-brain  72 | predations 8221116
+  tick   36000 | pop  1241 | species   2 | max-brain  75 | predations 8758504
+  tick   38000 | pop  1408 | species   2 | max-brain  73 | predations 9369409
+  tick   40000 | pop   863 | species   2 | max-brain  73 | predations 9999015
+  tick   42000 | pop  1337 | species   2 | max-brain  73 | predations 10572029
+  tick   44000 | pop  1325 | species   3 | max-brain  76 | predations 11170021
+  tick   46000 | pop   855 | species   1 | max-brain  72 | predations 11724661
+  tick   48000 | pop  1453 | species   1 | max-brain  71 | predations 12267567
+  tick   50000 | pop  1402 | species   2 | max-brain  73 | predations 12909933
+  tick   52000 | pop   978 | species   2 | max-brain  73 | predations 13536298
+  tick   54000 | pop  1416 | species   2 | max-brain  73 | predations 14136230
+  tick   56000 | pop  1512 | species   2 | max-brain  75 | predations 14799983
+  tick   58000 | pop   975 | species   2 | max-brain  77 | predations 15466167
+  tick   60000 | pop  1368 | species   3 | max-brain  75 | predations 16105764
+  tick   62000 | pop  1480 | species   3 | max-brain  74 | predations 16779428
+  tick   64000 | pop   992 | species   3 | max-brain  73 | predations 17447410
+  tick   66000 | pop  1326 | species   3 | max-brain  75 | predations 18032576
+  tick   68000 | pop  1351 | species   2 | max-brain  76 | predations 18622623
+  tick   70000 | pop   921 | species   3 | max-brain  76 | predations 19201477
+  tick   72000 | pop  1256 | species   2 | max-brain  74 | predations 19751777
+  tick   74000 | pop  1352 | species   2 | max-brain  76 | predations 20366978
+  tick   76000 | pop   915 | species   2 | max-brain  75 | predations 20983000
+  tick   78000 | pop  1291 | species   3 | max-brain  76 | predations 21554643
+  tick   80000 | pop  1377 | species   4 | max-brain  75 | predations 22195025
+  tick   82000 | pop   850 | species   3 | max-brain  76 | predations 22809955
+  tick   84000 | pop  1231 | species   3 | max-brain  78 | predations 23330122
+  tick   86000 | pop  1226 | species   4 | max-brain  79 | predations 23895567
+  tick   88000 | pop   814 | species   3 | max-brain  80 | predations 24449206
+  tick   90000 | pop  1170 | species   2 | max-brain  79 | predations 24969970
+  tick   92000 | pop  1272 | species   3 | max-brain  79 | predations 25537763
+  tick   94000 | pop   818 | species   2 | max-brain  77 | predations 26120251
+  tick   96000 | pop  1181 | species   3 | max-brain  79 | predations 26661071
+  tick   98000 | pop  1252 | species   2 | max-brain  79 | predations 27252095
+  tick  100000 | pop   875 | species   3 | max-brain  79 | predations 27835408
+
+=== final ===
+population      875
+species         3
+max brain size  79
+predations      27835408
+trophic (fed this tick)  producers 321 | predators 214 | scavengers 91 | idle 249
+mean size       0.932  (genotype birth baseline — the master axis)
+mean realized   0.932  (somatic body within life; spread |realized−birth| 0.000)
+grow-wired frac 0.000  (cells with an active OUT_GROW node → decline-ability readout)
+mean attack     1.439  (evolved predatory weaponry)
+mean membrane   0.906  (evolved defense)
+mean learning   0.163  (within-life plasticity gene; >baseline ⇒ learning pays)
+integration Λ   0.177 mean · 0.833 peak  (Φ-proxy: 0=independent, 1=coordinated unit)
+mimicry index   0.000  (cross-lineage colour-kin: 0=tags honest, →1=mimicry/convergence)
+multicellularity 26.6% bonded · mean cluster 2.2 · largest 5 · mean adhesion gene 0.207  (affordance D)
+structural Σ    0.312 mean · 0.392 peak  · propagules shed 5454  (D3: the sessile-organism detector)
+motility        0.3274 mean |v|  ·  migration mean 3.11 / MAX 33.4 dist-from-birth  ·  age mean 8 / max 76  (v5: turnover-bias check)
+sensorium       0.00 senses/cell · 0% sighted · fields[en 0 carr 0 occ 0 tox 0]  (v5/G1b: evolved FREE receptors)
+  temporal      0% of senses carry memory · mean tau 0.000 (~0-tick timescale)  (v5/G1b.2: a clock/change-detector?)
+radiation (D)   species 3  ·  attack σ 0.025  size σ 0.019  brain σ 1.56  (>1 species + σ>0 = ≥2 coexisting body-plans)
+  two-currency  mean protein 0.000  (diet→brain: brainless autotrophs vs brainy hunters → high brain σ)
+  size hist     [▁ ▅▄█▂▂▆▄▂▄▁ ▁  ]  range 0.89..0.99 · modes 1 · GMM-K 2 · valley 0.28 ◄ BODY SPLIT  (GMM-K≥2 or modes≥2 = a BODY-plan split)
+  brain hist    [▂▇ █ ▅ ▃▁ ▁     ]  range 71..80 · modes 1 · GMM-K 2 · valley 0.01 · BC 0.470  (unimodal)
+coalescence     lineage eff 1.00 / dom 100%  ·  ecotype(behavior) eff 3.54  (lineage→1 = founder MRCA, expected; NOT the radiation metric)
+life-history(A) lifespan ratio 0.0027 (mean death age 4 / season 1500)  (≪0.03 = the r-strategist wall, F-8)
+── niche microscope (patch attribution; today bands World-DNA richness, later {sun/prey/dead}) ──
+  patch 0 dead  pop   59 · prod  20 pred  18 scav   7 · size 0.93 atk 1.44 brain 74 · species_eff 1.0 · brain 71..79 modes 2 ◄ split HERE
+  patch 1 edge  pop  147 · prod  55 pred  40 scav  12 · size 0.93 atk 1.44 brain 74 · species_eff 1.0 · brain 71..80 modes 1
+  patch 2 intr  pop  669 · prod 246 pred 156 scav  72 · size 0.93 atk 1.44 brain 73 · species_eff 1.0 · brain 71..79 modes 1
+  migration     15% crossed patch-type · |v| crossers 0.4651 vs stayers 0.3039
+  refuge test   back-half min producers 234 · min predators 123 · predators@prey-trough 123  (hunters survived troughs = viable)
+world hash      613948af44ffa199
+
+wrote 501 trait samples -> findings/v6_D_battery_8seed_100k/seed_5.csv

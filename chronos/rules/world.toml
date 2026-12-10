@@ -1,0 +1,90 @@
+# Chronos City — primordial-soup rules (the cell substrate, THE_CELL.md)
+# Tune and re-run; viewer reloads with R. We design the DISH; cells evolve themselves.
+# Unknown/bad keys warn (stderr), never fatal.
+
+[world]
+width          = 200     # toroidal (wrap-around)
+height         = 150     # world is much larger than its population → room to diverge
+region_cols    = 10      # World DNA regions across
+region_rows    = 8       # World DNA regions down
+initial_cells  = 600     # sparse soup of random genomes
+pop_cap        = 9000    # SAFETY ceiling only — energy/scarcity should limit the population
+max_age        = 3000
+
+[movement]
+max_speed      = 0.45    # low mobility vs a 200-wide world → isolation → speciation
+move_cost      = 0.012
+
+[metabolism]
+basal_cost     = 0.018   # VOLUME upkeep coefficient (× size^volume_exp); calibrated for an autotroph size ceiling ~1.4
+brain_cost     = 0.0010  # cost per brain node+connection → cognition must pay for itself
+photo_gain     = 0.22    # surface harvest scale; seed-robust coexistence incl. the v3.1 carrion perturbation (D-032; was 0.20 pre-carrion)
+eat_gain       = 0.80    # eating a cell is a concentrated payoff
+start_energy   = 0.5
+energy_cap     = 1.5
+act_threshold  = 0.3     # output level needed to fire eat/mate/split/signal
+
+# v3 body-plan physics — trophic role emerges from size/attack, not a diet gene (canon/THE_CELL.md v3, D-026)
+[predation]
+surface_exp         = 0.667 # photosynthesis ∝ size^surface_exp (sublinear surface harvest)
+volume_exp          = 1.5   # upkeep ∝ size^volume_exp (superlinear) → autotrophy has a sharp size ceiling → big bodies must hunt
+size_adv_k          = 0.8   # how much a size advantage helps you overpower prey
+weapon_cost         = 1.2   # attack adds to basal upkeep → producers evolve attack→0, predators pay for weapons
+membrane_cost       = 1.5   # membrane adds to basal upkeep → armor is a real investment, not free
+attack_cost         = 0.015 # energy to fire an eat attempt → hunting isn't free
+escape_k            = 1.5   # how much a prey's speed advantage helps it flee
+predation_sharpness = 3.0   # logistic steepness of the overpower contest
+p_max               = 0.95  # cap on predation success (never a sure thing)
+lean_hunting        = 0.6   # extra predation payoff in scarce tiles → spatial trophic structure
+plasticity_cost     = 0.004 # upkeep per unit learning_rate (affordance B) → within-life learning must pay
+
+# affordance D — multicellularity (canon/THE_CELL.md v4, D-034/D-035). Cells with matching CAM
+# keys that both express adhesion form persistent bonds → clusters that cohere & move as one.
+# D2 adds the PAYOFF: a clustered prey shares its mates' armor, a clustered predator hunts with
+# collective mass (breaking the v3 size trade-off), clustermates don't eat each other, and
+# shared-fate energy pooling feeds specialists → clustering pays under predation (decline-able).
+adhere_threshold    = 0.12  # min CAM expression to form/hold a bond
+bind_tol            = 0.15  # homophilic key match window (like-binds-like cadherins)
+bond_radius         = 2.0   # bonding range
+bond_rest           = 1.0   # bonded cells settle ~1 tile apart
+bond_break_len      = 4.0   # a bond stretched past this snaps
+bond_cohesion       = 0.15  # spring constant → clusters cohere & move as one (Λ reads a new self)
+bond_pool_rate      = 0.15  # shared-fate energy pooling (D2 on) → feeds specialists inside a cluster
+adhesion_cost       = 0.02  # upkeep per unit EXPRESSED adhesion → adhering must pay (decline-able)
+max_bonds           = 6     # finite surface — at most 6 partners
+cluster_defense_share = 0.35 # D2: a member borrows 35% of clustermates' membrane → group defense
+cluster_defense_cap   = 1.0  # shared shield saturates (no invincible blob)
+cluster_overpower_k   = 0.35 # D2: cluster mass lifts effective size in the eat contest → hunt as a unit
+cluster_overpower_cap = 2.0  # capped so a giant cluster can't overpower everything
+propagule_size        = 12   # D3: a cluster this big sheds new offspring as free propagules → reproduces as a unit
+
+# v3.1 carrion → scavengers — the decomposer loop (canon/THE_CELL.md "v3.1", D-032)
+# Death deposits biomass as carrion; cells eat it via the `eat` action. Scavenging is a
+# COSTED, decline-able affordance (a rot gamble), not a freebie — so a scavenger niche
+# emerges only where world conditions favour it, exactly like predation.
+carrion_struct      = 0.06  # structural biomass a body deposits on death = size × this
+carrion_decay       = 0.05  # per-tick rot fraction (× (1 + region toxicity) → corpses last longer in clean regions)
+carrion_cap         = 3.0   # ceiling on per-tile carrion
+scavenge_gain       = 0.4   # fraction of a tile's carrion harvested per eat (no weapon / no size needed)
+carrion_risk        = 0.5   # rot tax on scavenged energy (× (1 + region toxicity)) → makes scavenging decline-able
+carrion_gut_k       = 1.5   # how much membrane (a rot-tolerant gut) mitigates rot → the scavenger morphotype
+
+# affordance C — guided teaching + kin cooperation (canon/THE_CELL.md, D-030)
+kin_threshold       = 0.25  # colour distance below which two cells count as kin
+kin_share           = 0.05  # donate 5% of photo gain to an adjacent kin (gentle; full-strength destabilizes — D-030)
+teach_gain          = 0.2   # vicarious reward near a thriving, signaling kin → guided social learning (gentle)
+
+[reproduction]
+mate_cost      = 0.20    # energy each parent pays to mate (sexual)
+# split (asexual) needs energy > genome.split_threshold × energy_cap — evolved per lineage
+
+[hazards]
+hazard_damage  = 0.02
+n_hazards      = 4
+hazard_radius  = 16.0
+
+[evolution]
+year_len       = 1500    # ticks per seasonal cycle
+species_dist   = 0.45    # genetic distance to count as the same species
+species_every  = 300     # relabel species every N ticks (stats/colour only)
+sample_every   = 200     # P0-B — trait-over-time sampling cadence (CSV + live chart)

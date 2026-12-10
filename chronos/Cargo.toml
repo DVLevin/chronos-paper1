@@ -1,0 +1,13 @@
+# Chronos City — Cargo workspace (Week-1 spike)
+# Core is dependency-free (pure std) and deterministic. Only the viewer pulls macroquad.
+[workspace]
+resolver = "2"
+members = [
+  "crates/chronos_core",
+  "crates/chronos_cli",
+  "crates/chronos_view",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"

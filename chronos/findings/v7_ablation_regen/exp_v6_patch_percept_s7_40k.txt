@@ -1,0 +1,239 @@
+rules: loaded rules/exp_v6_patch_percept.toml
+seed 7 | 200x150 toroidal | 600 cells | 80 World-DNA regions
+  tick     200 | pop    52 | species 549 | max-brain  43 | predations      91
+  tick     400 | pop   108 | species  23 | max-brain  40 | predations     290
+  tick     600 | pop   108 | species  23 | max-brain  40 | predations     748
+  tick     800 | pop   171 | species  23 | max-brain  41 | predations    1027
+  tick    1000 | pop   129 | species  30 | max-brain  43 | predations    1395
+  tick    1200 | pop   111 | species  30 | max-brain  43 | predations    1914
+  tick    1400 | pop   320 | species  32 | max-brain  46 | predations    4517
+  tick    1600 | pop   780 | species  73 | max-brain  55 | predations   11620
+  tick    1800 | pop  1174 | species  73 | max-brain  55 | predations   27200
+  tick    2000 | pop  1448 | species 202 | max-brain  56 | predations   50273
+  tick    2200 | pop  1347 | species 337 | max-brain  63 | predations   79573
+  tick    2400 | pop  1073 | species 337 | max-brain  63 | predations  109574
+  tick    2600 | pop   921 | species 287 | max-brain  65 | predations  135379
+  tick    2800 | pop  1026 | species 206 | max-brain  65 | predations  167437
+  tick    3000 | pop  1304 | species 206 | max-brain  65 | predations  219293
+  tick    3200 | pop  1707 | species 383 | max-brain  68 | predations  290929
+  tick    3400 | pop  1730 | species 328 | max-brain  69 | predations  368143
+  tick    3600 | pop  2131 | species 328 | max-brain  69 | predations  467701
+  tick    3800 | pop  1911 | species 361 | max-brain  68 | predations  570416
+  tick    4000 | pop  1335 | species 291 | max-brain  69 | predations  652731
+  tick    4200 | pop  1308 | species 291 | max-brain  69 | predations  719777
+  tick    4400 | pop  1552 | species 209 | max-brain  68 | predations  789677
+  tick    4600 | pop  1891 | species 245 | max-brain  73 | predations  885290
+  tick    4800 | pop  1917 | species 245 | max-brain  73 | predations  988454
+  tick    5000 | pop  1889 | species 282 | max-brain  77 | predations 1089836
+  tick    5200 | pop  1884 | species 269 | max-brain  73 | predations 1182392
+  tick    5400 | pop  1413 | species 269 | max-brain  73 | predations 1268088
+  tick    5600 | pop  1077 | species 194 | max-brain  70 | predations 1326548
+  tick    5800 | pop  1134 | species 125 | max-brain  69 | predations 1378000
+  tick    6000 | pop  1529 | species 125 | max-brain  69 | predations 1438692
+  tick    6200 | pop  1740 | species 138 | max-brain  70 | predations 1512946
+  tick    6400 | pop  1588 | species 153 | max-brain  70 | predations 1580853
+  tick    6600 | pop  1558 | species 153 | max-brain  70 | predations 1643487
+  tick    6800 | pop  1616 | species 120 | max-brain  72 | predations 1707909
+  tick    7000 | pop  1133 | species  97 | max-brain  73 | predations 1761368
+  tick    7200 | pop  1017 | species  97 | max-brain  73 | predations 1802935
+  tick    7400 | pop  1202 | species  65 | max-brain  74 | predations 1843891
+  tick    7600 | pop  1485 | species  79 | max-brain  74 | predations 1901728
+  tick    7800 | pop  1523 | species  79 | max-brain  74 | predations 1963029
+  tick    8000 | pop  1404 | species  88 | max-brain  79 | predations 2021933
+  tick    8200 | pop  1633 | species  84 | max-brain  80 | predations 2082856
+  tick    8400 | pop  1292 | species  84 | max-brain  80 | predations 2141493
+  tick    8600 | pop   961 | species  97 | max-brain  72 | predations 2181423
+  tick    8800 | pop   927 | species  62 | max-brain  71 | predations 2218589
+  tick    9000 | pop  1251 | species  62 | max-brain  71 | predations 2263033
+  tick    9200 | pop  1423 | species  65 | max-brain  74 | predations 2317063
+  tick    9400 | pop  1332 | species  61 | max-brain  73 | predations 2370850
+  tick    9600 | pop  1402 | species  61 | max-brain  73 | predations 2425462
+  tick    9800 | pop  1419 | species  62 | max-brain  74 | predations 2483032
+  tick   10000 | pop  1070 | species  49 | max-brain  74 | predations 2532566
+  tick   10200 | pop  1112 | species  49 | max-brain  74 | predations 2576876
+  tick   10400 | pop  1398 | species  61 | max-brain  77 | predations 2629214
+  tick   10600 | pop  1588 | species  65 | max-brain  76 | predations 2704038
+  tick   10800 | pop  1602 | species  65 | max-brain  76 | predations 2778249
+  tick   11000 | pop  1580 | species  72 | max-brain  77 | predations 2849294
+  tick   11200 | pop  1607 | species  81 | max-brain  76 | predations 2917919
+  tick   11400 | pop  1159 | species  81 | max-brain  76 | predations 2979273
+  tick   11600 | pop   864 | species  80 | max-brain  77 | predations 3019283
+  tick   11800 | pop  1028 | species  48 | max-brain  77 | predations 3054325
+  tick   12000 | pop  1437 | species  48 | max-brain  77 | predations 3103023
+  tick   12200 | pop  1468 | species  48 | max-brain  78 | predations 3165356
+  tick   12400 | pop  1510 | species  58 | max-brain  79 | predations 3229217
+  tick   12600 | pop  1498 | species  58 | max-brain  79 | predations 3298363
+  tick   12800 | pop  1474 | species  56 | max-brain  81 | predations 3364690
+  tick   13000 | pop  1026 | species  50 | max-brain  78 | predations 3417833
+  tick   13200 | pop   924 | species  50 | max-brain  78 | predations 3455617
+  tick   13400 | pop  1090 | species  41 | max-brain  79 | predations 3494068
+  tick   13600 | pop  1498 | species  45 | max-brain  81 | predations 3553419
+  tick   13800 | pop  1475 | species  45 | max-brain  81 | predations 3614096
+  tick   14000 | pop  1408 | species  48 | max-brain  82 | predations 3673550
+  tick   14200 | pop  1467 | species  57 | max-brain  83 | predations 3734748
+  tick   14400 | pop  1068 | species  57 | max-brain  83 | predations 3788675
+  tick   14600 | pop   791 | species  54 | max-brain  86 | predations 3825566
+  tick   14800 | pop   895 | species  31 | max-brain  87 | predations 3856392
+  tick   15000 | pop  1211 | species  31 | max-brain  87 | predations 3893671
+  tick   15200 | pop  1347 | species  34 | max-brain  81 | predations 3943604
+  tick   15400 | pop  1220 | species  46 | max-brain  80 | predations 3993473
+  tick   15600 | pop  1219 | species  46 | max-brain  80 | predations 4038754
+  tick   15800 | pop  1197 | species  39 | max-brain  79 | predations 4081268
+  tick   16000 | pop   932 | species  32 | max-brain  80 | predations 4119696
+  tick   16200 | pop   822 | species  32 | max-brain  80 | predations 4150810
+  tick   16400 | pop  1027 | species  27 | max-brain  79 | predations 4184402
+  tick   16600 | pop  1343 | species  34 | max-brain  80 | predations 4233845
+  tick   16800 | pop  1236 | species  34 | max-brain  80 | predations 4282772
+  tick   17000 | pop  1271 | species  33 | max-brain  82 | predations 4327925
+  tick   17200 | pop  1273 | species  32 | max-brain  82 | predations 4375396
+  tick   17400 | pop   984 | species  32 | max-brain  82 | predations 4418369
+  tick   17600 | pop   762 | species  33 | max-brain  84 | predations 4444807
+  tick   17800 | pop   759 | species  31 | max-brain  83 | predations 4468840
+  tick   18000 | pop  1046 | species  31 | max-brain  83 | predations 4501830
+  tick   18200 | pop  1127 | species  29 | max-brain  84 | predations 4544857
+  tick   18400 | pop  1156 | species  39 | max-brain  86 | predations 4586072
+  tick   18600 | pop  1209 | species  39 | max-brain  86 | predations 4630581
+  tick   18800 | pop  1084 | species  41 | max-brain  82 | predations 4673190
+  tick   19000 | pop   918 | species  45 | max-brain  81 | predations 4708485
+  tick   19200 | pop   751 | species  45 | max-brain  81 | predations 4737744
+  tick   19400 | pop   957 | species  35 | max-brain  80 | predations 4771308
+  tick   19600 | pop  1057 | species  37 | max-brain  81 | predations 4813760
+  tick   19800 | pop  1140 | species  37 | max-brain  81 | predations 4856864
+  tick   20000 | pop  1080 | species  50 | max-brain  82 | predations 4896447
+  tick   20200 | pop  1142 | species  37 | max-brain  83 | predations 4936782
+  tick   20400 | pop   903 | species  37 | max-brain  83 | predations 4972278
+  tick   20600 | pop   615 | species  42 | max-brain  83 | predations 4998001
+  tick   20800 | pop   705 | species  28 | max-brain  85 | predations 5022078
+  tick   21000 | pop   993 | species  28 | max-brain  85 | predations 5052300
+  tick   21200 | pop   939 | species  32 | max-brain  85 | predations 5087169
+  tick   21400 | pop   912 | species  27 | max-brain  86 | predations 5118584
+  tick   21600 | pop   984 | species  27 | max-brain  86 | predations 5149827
+  tick   21800 | pop   868 | species  29 | max-brain  86 | predations 5179513
+  tick   22000 | pop   603 | species  30 | max-brain  89 | predations 5201855
+  tick   22200 | pop   487 | species  30 | max-brain  89 | predations 5220012
+  tick   22400 | pop   751 | species  22 | max-brain  89 | predations 5238479
+  tick   22600 | pop   830 | species  22 | max-brain  87 | predations 5265932
+  tick   22800 | pop   818 | species  22 | max-brain  87 | predations 5293442
+  tick   23000 | pop   891 | species  24 | max-brain  88 | predations 5319416
+  tick   23200 | pop   784 | species  25 | max-brain  90 | predations 5344400
+  tick   23400 | pop   669 | species  25 | max-brain  90 | predations 5367048
+  tick   23600 | pop   464 | species  27 | max-brain  91 | predations 5383801
+  tick   23800 | pop   568 | species  24 | max-brain  88 | predations 5398873
+  tick   24000 | pop   760 | species  24 | max-brain  88 | predations 5420173
+  tick   24200 | pop   752 | species  21 | max-brain  90 | predations 5446213
+  tick   24400 | pop   790 | species  27 | max-brain  92 | predations 5471060
+  tick   24600 | pop   810 | species  27 | max-brain  92 | predations 5497381
+  tick   24800 | pop   825 | species  25 | max-brain  88 | predations 5525587
+  tick   25000 | pop   653 | species  18 | max-brain  88 | predations 5547647
+  tick   25200 | pop   547 | species  18 | max-brain  88 | predations 5566887
+  tick   25400 | pop   695 | species  16 | max-brain  88 | predations 5587812
+  tick   25600 | pop   766 | species  18 | max-brain  90 | predations 5616159
+  tick   25800 | pop   766 | species  18 | max-brain  90 | predations 5646586
+  tick   26000 | pop   813 | species  21 | max-brain  93 | predations 5674929
+  tick   26200 | pop   759 | species  19 | max-brain  94 | predations 5702672
+  tick   26400 | pop   683 | species  19 | max-brain  94 | predations 5730817
+  tick   26600 | pop   535 | species  16 | max-brain  96 | predations 5751738
+  tick   26800 | pop   559 | species  13 | max-brain  97 | predations 5770848
+  tick   27000 | pop   697 | species  13 | max-brain  97 | predations 5792955
+  tick   27200 | pop   727 | species  12 | max-brain  91 | predations 5818421
+  tick   27400 | pop   744 | species  18 | max-brain  92 | predations 5843110
+  tick   27600 | pop   707 | species  18 | max-brain  92 | predations 5867663
+  tick   27800 | pop   732 | species  16 | max-brain  93 | predations 5893378
+  tick   28000 | pop   541 | species  16 | max-brain  91 | predations 5914235
+  tick   28200 | pop   489 | species  16 | max-brain  91 | predations 5929874
+  tick   28400 | pop   606 | species  15 | max-brain  90 | predations 5949544
+  tick   28600 | pop   726 | species  16 | max-brain  92 | predations 5973848
+  tick   28800 | pop   763 | species  16 | max-brain  92 | predations 5999911
+  tick   29000 | pop   717 | species  15 | max-brain  94 | predations 6024592
+  tick   29200 | pop   685 | species  21 | max-brain  95 | predations 6047874
+  tick   29400 | pop   522 | species  21 | max-brain  95 | predations 6069195
+  tick   29600 | pop   442 | species  18 | max-brain  96 | predations 6085379
+  tick   29800 | pop   536 | species  17 | max-brain  95 | predations 6100581
+  tick   30000 | pop   702 | species  17 | max-brain  95 | predations 6119924
+  tick   30200 | pop   663 | species  19 | max-brain  97 | predations 6143637
+  tick   30400 | pop   670 | species  18 | max-brain  98 | predations 6166637
+  tick   30600 | pop   631 | species  18 | max-brain  98 | predations 6188763
+  tick   30800 | pop   635 | species  16 | max-brain 102 | predations 6209697
+  tick   31000 | pop   412 | species  15 | max-brain 104 | predations 6226167
+  tick   31200 | pop   417 | species  15 | max-brain 104 | predations 6239692
+  tick   31400 | pop   468 | species  12 | max-brain 104 | predations 6255340
+  tick   31600 | pop   634 | species  13 | max-brain 104 | predations 6276990
+  tick   31800 | pop   631 | species  13 | max-brain 104 | predations 6300796
+  tick   32000 | pop   648 | species  17 | max-brain 106 | predations 6322767
+  tick   32200 | pop   659 | species  16 | max-brain 106 | predations 6343954
+  tick   32400 | pop   485 | species  16 | max-brain 106 | predations 6364302
+  tick   32600 | pop   338 | species  13 | max-brain 108 | predations 6377861
+  tick   32800 | pop   436 | species  12 | max-brain  99 | predations 6389230
+  tick   33000 | pop   652 | species  12 | max-brain  99 | predations 6407477
+  tick   33200 | pop   671 | species   9 | max-brain  99 | predations 6432568
+  tick   33400 | pop   802 | species  11 | max-brain 100 | predations 6459173
+  tick   33600 | pop   748 | species  11 | max-brain 100 | predations 6486835
+  tick   33800 | pop   607 | species  11 | max-brain 101 | predations 6512358
+  tick   34000 | pop   502 | species  10 | max-brain 101 | predations 6533447
+  tick   34200 | pop   397 | species  10 | max-brain 101 | predations 6548339
+  tick   34400 | pop   656 | species  10 | max-brain 103 | predations 6565047
+  tick   34600 | pop   727 | species   8 | max-brain  97 | predations 6589855
+  tick   34800 | pop   760 | species   8 | max-brain  97 | predations 6620101
+  tick   35000 | pop   817 | species   8 | max-brain  97 | predations 6651002
+  tick   35200 | pop   878 | species   8 | max-brain  99 | predations 6683102
+  tick   35400 | pop   604 | species   8 | max-brain  99 | predations 6711946
+  tick   35600 | pop   501 | species   7 | max-brain 102 | predations 6731866
+  tick   35800 | pop   475 | species   9 | max-brain 103 | predations 6749470
+  tick   36000 | pop   754 | species   9 | max-brain 103 | predations 6772005
+  tick   36200 | pop   726 | species  10 | max-brain 102 | predations 6802164
+  tick   36400 | pop   755 | species  10 | max-brain 103 | predations 6830973
+  tick   36600 | pop   744 | species  10 | max-brain 103 | predations 6858038
+  tick   36800 | pop   645 | species  10 | max-brain 103 | predations 6885541
+  tick   37000 | pop   494 | species  10 | max-brain 102 | predations 6906425
+  tick   37200 | pop   394 | species  10 | max-brain 102 | predations 6921387
+  tick   37400 | pop   513 | species  10 | max-brain 106 | predations 6935705
+  tick   37600 | pop   613 | species   8 | max-brain 101 | predations 6954560
+  tick   37800 | pop   622 | species   8 | max-brain 101 | predations 6975932
+  tick   38000 | pop   592 | species   8 | max-brain 105 | predations 6996953
+  tick   38200 | pop   632 | species  10 | max-brain 105 | predations 7017982
+  tick   38400 | pop   472 | species  10 | max-brain 105 | predations 7037932
+  tick   38600 | pop   371 | species  11 | max-brain 103 | predations 7051318
+  tick   38800 | pop   374 | species  10 | max-brain 104 | predations 7063963
+  tick   39000 | pop   456 | species  10 | max-brain 104 | predations 7079068
+  tick   39200 | pop   515 | species  10 | max-brain 103 | predations 7099359
+  tick   39400 | pop   518 | species   6 | max-brain 105 | predations 7118657
+  tick   39600 | pop   501 | species   6 | max-brain 105 | predations 7136923
+  tick   39800 | pop   472 | species   7 | max-brain 105 | predations 7156242
+  tick   40000 | pop   364 | species   8 | max-brain 106 | predations 7170161
+
+=== final ===
+population      364
+species         8
+max brain size  106
+predations      7170161
+trophic (fed this tick)  producers 209 | predators 64 | scavengers 28 | idle 63
+mean size       1.030  (genotype birth baseline — the master axis)
+mean realized   1.030  (somatic body within life; spread |realized−birth| 0.000)
+grow-wired frac 0.000  (cells with an active OUT_GROW node → decline-ability readout)
+mean attack     1.222  (evolved predatory weaponry)
+mean membrane   0.127  (evolved defense)
+mean learning   0.392  (within-life plasticity gene; >baseline ⇒ learning pays)
+integration Λ   0.124 mean · 0.566 peak  (Φ-proxy: 0=independent, 1=coordinated unit)
+mimicry index   0.000  (cross-lineage colour-kin: 0=tags honest, →1=mimicry/convergence)
+multicellularity 27.7% bonded · mean cluster 2.8 · largest 6 · mean adhesion gene 0.188  (affordance D)
+structural Σ    0.311 mean · 0.520 peak  · propagules shed 4123  (D3: the sessile-organism detector)
+motility        0.3215 mean |v|  ·  migration mean 2.44 / MAX 49.1 dist-from-birth  ·  age mean 17 / max 201  (v5: turnover-bias check)
+sensorium       0.00 senses/cell · 0% sighted · fields[en 0 carr 0 occ 0 tox 0]  (v5/G1b: evolved FREE receptors)
+  temporal      0% of senses carry memory · mean tau 0.000 (~0-tick timescale)  (v5/G1b.2: a clock/change-detector?)
+radiation (D)   species 8  ·  attack σ 0.205  size σ 0.191  brain σ 7.99  (>1 species + σ>0 = ≥2 coexisting body-plans)
+  two-currency  mean protein 0.000  (diet→brain: brainless autotrophs vs brainy hunters → high brain σ)
+  size hist     [█▂▂▃ ▄▇▅▃▂▂  ▄▆▃]  range 0.74..1.35 · modes 3 · GMM-K 3 · valley 0.85 ◄ BODY SPLIT  (modes≥2 AND GMM-K≥2, above the viability floors, = a BODY-plan split)
+  size dip      D 0.0696 · p 0.000 · spread 0.1907 · pop 364  (Hartigan; p<0.05 = unimodality REJECTED)
+  brain hist    [▆▁   █▆▃     ▁▁▁]  range 76..107 · modes 3 · GMM-K 3 · valley 1.00 · BC 0.415  ◄ TWO+ KINDS (real valley)
+  brain dip     D 0.1085 · p 0.000 · spread 7.99 · pop 364  (Hartigan; BC's false-positive on skew cannot fool this)
+coalescence     lineage eff 1.00 / dom 100%  ·  ecotype(behavior) eff 2.55  (lineage→1 = founder MRCA, expected; NOT the radiation metric)
+life-history(A) lifespan ratio 0.0033 (mean death age 5 / season 1500)  (≪0.03 = the r-strategist wall, F-8)
+── niche microscope (patch attribution; today bands World-DNA richness, later {sun/prey/dead}) ──
+  patch 0 dead  pop   12 · prod   8 pred   2 scav   0 · size 1.02 atk 1.21 brain 87 · species_eff 1.0 · brain 76..106 modes 3 ◄ split HERE
+  patch 1 edge  pop   72 · prod  38 pred  15 scav   7 · size 1.07 atk 1.18 brain 88 · species_eff 1.0 · brain 76..107 modes 3 ◄ split HERE
+  patch 2 intr  pop  280 · prod 163 pred  47 scav  21 · size 1.02 atk 1.23 brain 86 · species_eff 1.0 · brain 76..106 modes 3 ◄ split HERE
+  migration     12% crossed patch-type · |v| crossers 0.3772 vs stayers 0.3142
+  refuge test   back-half min producers 179 · min predators 57 · predators@prey-trough 58  (hunters survived troughs = viable)
+world hash      78bebe69fa9486a8
+
+wrote 201 trait samples -> findings/v7_ablation_regen/exp_v6_patch_percept_s7_40k.csv

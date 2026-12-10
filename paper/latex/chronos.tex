@@ -1,0 +1,788 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[]{natbib}
+\bibliographystyle{plainnat}
+% Preamble for the Chronos manuscript. arXiv-safe: no exotic packages, no shell-escape.
+%
+% NOTE ON FONTS — do not "simplify" this block.
+% Under XeTeX/LuaTeX (tectonic is XeTeX), pandoc's template loads unicode-math, which
+% expands \sigma to U+1D70E and needs a Unicode math OTF font. With none set, XeTeX DROPS
+% THE GLYPHS SILENTLY: "sense$\rightarrow$act" prints as "senseact" and
+% "$\sigma_\alpha < \sigma_K$" prints as " < K". The document still compiles, so this is
+% only visible by reading the rendered PDF. Under pdflatex (arXiv's default engine) the
+% classic OML/OMS math fonts already cover these, so \setmathfont is undefined there and the
+% \ifdefined guard below makes this block a no-op — one .tex builds under both engines.
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\ifdefined\setmathfont
+  \setmathfont{latinmodern-math.otf}
+\fi
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!60!black]{hyperref}
+
+% Tables converted from markdown can be wide; keep them from overfilling.
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+
+% Figures: keep them near their reference, allow a full page if needed.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+
+\captionsetup{font=small,labelfont=bf}
+
+% Pandoc emits \tightlist for compact markdown lists.
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% The manuscript uses these inline; define them so they never silently vanish.
+\providecommand{\sigmaalpha}{\ensuremath{\sigma_\alpha}}
+\providecommand{\sigmaK}{\ensuremath{\sigma_K}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{A Reason to Be Rare: Negative Frequency-Dependence as a Condition for Radiation in a Minimal Artificial Life World}
+\author{Dmytro Levin}
+\date{}
+
+\begin{document}
+\maketitle
+
+\subsection{Abstract}\label{abstract}
+
+Sustained diversification --- one lineage giving rise to distinct, coexisting kinds rather than collapsing to a single generalist --- is a central open question in artificial life, and the default outcome of minimal worlds is collapse. We study it in Chronos, a deterministic energy-physics world, bit-reproducible on a given platform, with no assigned task and no fitness function, in which unicellular agents carry a heritable sense\ensuremath{\rightarrow}act controller. An ancestral population radiates on a body axis (cell size coupled to perception range) \textbf{only when} the world imposes negative frequency-dependence; soft or flat trait costs are frequency-blind and merely relocate the single best generalist. We read the Gaussian branching condition \(\sigma_{\alpha}\) \textless{} \(\sigma_{K}\) as the interpretive frame, realized physically rather than coded (\S2.4, \S6). We confirm the split \emph{causally} with a rare-morph invasion-from-rarity assay and a monoculture negative control: the rare morph grows when rare, the intermediate goes extinct when rare (a fitness valley), and the monoculture control fixates --- a control that caught a false positive in our first verdict. Run to 1M ticks, \textbf{the radiation is a bounded transient}: every reported seed goes extinct between tick 166k and 262k. A four-configuration control exonerates the perception coupling and implicates the patch barrier, and pre-registered grids place the cause in the carrying capacity set by barrier geometry rather than in mutation load or predation. Within the original geometry grid, carrying capacity and branching are strongly anti-correlated, but a wider pre-registered grid did not confirm that this exchange holds across geometries. The causal claims stand; the durability claim does not, and the general lesson is that \textbf{no fixed horizon is safe}. We also report an instrument failure the collapse exposed: mode counters report a split in a distribution with no spread left.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Introduction}\label{introduction}
+
+An artificial world is easy to make busy and hard to make diverse. Given an energy budget, mutation, and selection, a minimal population will evolve --- but what it almost always evolves \emph{toward} is a single, best generalist. Sustained diversification, the branching of one ancestral kind into distinct forms that persist side by side, is a central and stubborn open question in artificial life, and it is the failure mode the field has learned to expect: absent some special structure, artificial evolutionary systems converge or plateau (Stanley 2019), and in the sharp mechanistic version, ``without the negative frequency-dependence\ldots{} populations converge to a single generalist genotype that performs all tasks'' (Walker \& Ofria 2012). The premise is not confined to the Avida lineage: scaling continuous cellular automata up, Chan (2023) likewise reports that large-scale Lenia runs pass through a phase of diversity and then ``gradually converge to domination by fast expanding patterns'' --- the same default, arrived at from the CA side of the field with an entirely different substrate. The tape of life, run in silico, tends to collapse.
+
+The intuition for how to prevent that collapse is natural and, we show, wrong. If everything becomes one generalist, make the generalist expensive: attach a cost to breadth, tax the jack-of-all-trades, and specialists should appear. This is the reasoning behind a long line of soft-cost levers, and across our own development history every one of them failed --- not immediately, but on the long horizon, after looking like a win at intermediate time. The reason is structural. A soft, flat, or additive cost is \textbf{frequency-blind}: it changes \emph{where} the single fitness optimum sits without changing the fact that there is a single optimum. Whichever form best pays the new cost wins, and the population is replaced by a newly-tuned generalist rather than split. You cannot tax a generalist into a specialist.
+
+What is required instead is a \emph{reason to be rare}. A population branches only when being common is a disadvantage --- when a type competes hardest with its own kind, so that a deviating minority meets less competition than the crowded majority and grows precisely because it is rare. This is negative frequency-dependence, and adaptive-dynamics theory makes it exact: in the Gaussian formulation, an initially monomorphic population sits at a fitness minimum and splits into coexisting branches if and only if the competition kernel is narrower than the resource distribution, \(\sigma_{\alpha}\) \textless{} \(\sigma_{K}\) (Dieckmann \& Doebeli 1999; Geritz et al.~1998). The condition is known biology, and in the Gaussian model it is an exact biconditional; we are careful throughout to distinguish that analytic statement from our own world, which \emph{realizes} the condition physically rather than coding a kernel, and to which we therefore apply the weaker ``only when'' (\S2.4, \S6). The open problem for artificial life is not to rediscover it but to build the \emph{least} world that will satisfy it, and --- the harder part --- to \emph{prove} that a diversity one observes is genuinely maintained by it rather than being a transient, drift, or an artifact of how one counted.
+
+This paper does both, and reports the two honest failures that made the proof trustworthy --- one in an instrument, one in the result's own lifespan. Our contribution is fourfold.
+
+\begin{itemize}
+\item
+  \textbf{A law, and the minimal substrate that satisfies it.} In Chronos --- a deterministic energy-physics world with no assigned task --- an ancestral population radiates on a body axis (cell size, coupled to perception range so that larger cells sense farther) only when the world imposes negative frequency-dependence. We find the coupling that does it, \texttt{size\_perception\_k}, and the \textbf{dose-response} that confirms it is a genuine branching condition and not a tuned knob. That dose-response deserves to be stated as the argument it is, rather than buried among results: a single working value is a knob, but a \emph{non-monotone} response with failure on both sides is a condition. Too weak (k=0) and nothing splits; at k=1 the population splits; too strong (k=2) and unconditional far-sight makes big always best, so selection turns directional and runs away to one large form; and stacking an extra cost on top of the working value over-corrects back to monoculture. A tuned parameter has one good side and one bad side. This has two bad sides, and they fail for opposite reasons. Small-fast-shortsighted and large-slow-farseeing morphs coexist, sympatric, for as long as the substrate that separates them lasts (\S5.6).
+\item
+  \textbf{A causal proof, not a snapshot.} We confirm the split with a manipulation borrowed from empirical coexistence ecology --- a rare-morph invasion-from-rarity assay with a monoculture negative control --- rather than a trait-distribution mode-count, which cannot distinguish a maintained niche from frozen drift. The rare morph grows when rare and returns to coexistence; the intermediate goes extinct when rare (a fitness valley, the signature of disruptive selection); and the monoculture control correctly fixates. We are explicit in \S2 that neither negative-frequency-dependent coexistence in a digital world (Cooper \& Ofria 2003) nor the invasion criterion itself (Chesson 2000; Siepielski \& McPeek 2010) is our invention; what is new is transferring that causal design into a task-free, bit-reproducible substrate and using it to test the branching condition as an ``iff.''
+\item
+  \textbf{An auditable result.} Chronos is deterministic to the bit on a given platform: a fixed seed reproduces the world to a fixed hash, and every measuring instrument is pure observation that leaves the run bit-identical. The invasion assay and its control therefore differ in exactly one manipulated variable under an identical seed. The result is a claim a referee can rerun, not a run they must trust.
+\item
+  \textbf{A bounded transient, and the horizon lesson that comes with it.} Because the result is rerunnable, we reran it --- further than we had. At 1M ticks every seed we report as a clean split goes extinct, between tick 166k and 262k, with the population peaking shortly after the barrier hardens and declining thereafter; the 100k verdicts are taken on the way down. A four-configuration control shows the perception coupling is \emph{not} the cause and the patch barrier is: the only world that survives 1M ticks is the one with no barrier at all, and it is also the one with the weakest split. So the structure that supplies the reason to be rare is the same structure that eventually empties the world. We report this as a result rather than a correction, because the methodological point it forces is the paper's strongest: \S4.6 argues that 40k was too short to trust, and the identical argument now convicts our own 100k. \textbf{No fixed horizon is safe.} A radiation can be real, causally maintained, and temporary, and only a manipulation plus a long run can tell you which of those you have.
+\end{itemize}
+
+Underlying all of this is a single stance we hold throughout: \textbf{design the substrate, never the behavior.} We specify the dish --- physics, energy, the genome, mutation, selection --- and never write the behavior we hope to see. If a radiation appears, selection found it; the experimenter did not place it there. That discipline is what lets us read a law out of the world, and it is also what makes the honest failures matter. Our first invasion verdict fired on a monoculture --- the instrument said ``niche'' where there was none --- and only a negative control built to reject that case revealed the error. The most transferable lesson of this paper is that one: to claim a world has diversified, build the instrument that could prove it has not.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Related Work}\label{related-work}
+
+Chronos sits at the intersection of three literatures: the lineage of minimal artificial-life (ALife) worlds, the open-ended-evolution (OEE) measurement program that has tried to quantify their diversity, and the adaptive-dynamics theory of evolutionary branching that our result instantiates. We position the contribution against each in turn, and we are explicit about what is genuinely new (a causal, falsifiable coexistence test in a deterministic, task-free physics substrate) versus what we inherit (the branching biology, and the invasion assay itself).
+
+\subsubsection{2.1 Minimal ALife worlds: producing diversity vs.~maintaining it}\label{minimal-alife-worlds-producing-diversity-vs.-maintaining-it}
+
+Minimal ALife worlds have historically staked their claims on the \emph{production} of diversity. \textbf{Tierra} (Ray 1991) let self-replicating machine code diversify in a virtual soup where CPU time is ``energy'' and memory is ``material''; with no external fitness function, natural selection alone produced novel ecological roles --- parasites, hyperparasites --- which Ray offered as evidence of open-ended, synthetic life. \textbf{Avida} (Ofria \& Wilke 2004) added an explicit reward layer: digital organisms gain CPU merit for performing assigned Boolean logic tasks, and this task-reward landscape drove the platform's landmark results on the evolution of complex features (Lenski et al.~2003). \textbf{Geb} (Channon 2006) removed the abiotic fitness function again --- selection is purely biotic, agents selecting one another --- and became the strongest OEE claimant in the field, ``the first artificial life system to be classified as exhibiting open-ended evolutionary dynamics according to Bedau and Packard's evolutionary activity measures'' (Channon 2019). \textbf{Lenia} (Chan 2019) is a continuous cellular automaton whose smooth update rule spontaneously yields a taxonomy of self-organizing ``life forms'' --- ``more than 400 species in 18 families,'' many found by interactive search; its mass-conservative successor \textbf{Flow-Lenia} (Plantec et al.~2025) adds intrinsic evolutionary dynamics to that lineage. The ``minimal world'' line remains active on several fronts: deterministic cellular automata (Sayama \& Nehaniv 2024, reviewing twenty-five years of self-reproducing loops), non-spatial artificial chemistries advanced explicitly as minimalistic open-ended systems (Sayama 2024), replicator organisation in the Nanopond chemistry (Hickinbotham 2023), and the field's broader framing of what a virtual living system even is (Stepney 2025). Discovery methods have moved too: the current state of the art in \emph{finding} ALife phenomena is foundation-model-driven search over substrates (Kumar et al.~2025), which sharpens rather than blunts the contrast we draw below --- the field's 2025 energy is going into search and cataloguing, not into testing whether what is found is maintained.
+
+Two properties unite this lineage and locate the gap Chronos fills. First, the diversity claim is almost always a \textbf{snapshot mode-count or an activity statistic} --- how many distinct forms are visible (Lenia's species catalogue, Tierra's genebank) or how much adaptive novelty accumulates over a run (Geb's activity statistics) --- rather than a demonstration that distinct forms are \emph{maintained} against competitive exclusion. Second, where the substrate is intrinsic and task-free (Tierra, Geb, Lenia), the systems catalogue or narrate their diversity; where coexistence has been rigorously \emph{tested} (Avida, \S2.3), the world carries an assigned task. No member of the lineage combines a task-free energy-physics substrate with a causal test of maintained coexistence, and --- a further contrast axis --- none is presented as deterministic and bit-reproducible. Chronos is task-free like Tierra and Geb, continuous-physics like Lenia, but it replaces the snapshot with a manipulation and adds bit-level reproducibility as an epistemic feature (\S4, \S7).
+
+\subsubsection{2.2 Open-ended evolution: metrics and the demonstrate-vs-narrate problem}\label{open-ended-evolution-metrics-and-the-demonstrate-vs-narrate-problem}
+
+The OEE program has supplied the field's diversity yardsticks, and every one is observational. Bedau and Packard's \textbf{evolutionary activity statistics} (Bedau, Snyder \& Packard 1998) measure the adaptive persistence of components to classify a run's long-term dynamics as bounded or unbounded; the \textbf{MODES toolbox} (Dolson et al.~2019) modernized this into four ``hallmark potentials'' --- change, novelty, complexity, and ecological potential --- the last inferred from lineage persistence in the phylogeny; and the most recent refinement (Channon 2024) assembles activity-statistic methods into a ``Tokyo Type 1'' test for ongoing novelty plus complexity growth. What all three share is that they \emph{count and track} --- they read diversity off the tape of life rather than perturbing it, and the practice remains live: activity statistics are applied to Genelife (Packard \& McCaskill 2024) and to Flow-Lenia (Plantec et al.~2025), snapshot descriptor-space diversity drives novelty search in Lenia (Lorantos \& Spector 2025), and a recent speciation simulation is assessed against Tokyo Type 1 rather than against a coexistence test (de Pinho \& Sinapayen 2026).
+
+We should be careful about \emph{how} we draw this distinction, because the programme is more self-aware than ``observational'' alone conveys. Since 2023 it has increasingly interrogated its own instruments rather than merely applying them --- most directly in work asking whether open-endedness is detectable at all, and in Channon's (2024) explicit test procedure, which specifies the conditions under which a claim may be made. We take that seriously and narrow our claim accordingly: the critique below is \textbf{not} that the OEE programme is naïve about measurement, but that instrument-criticism and manipulation are different moves. Refining a detector asks whether we are counting the right thing; an invasion assay asks the system a question and predicts the answer in advance. The programme has done a great deal of the first and, to our knowledge, none of the second for coexistence claims specifically.
+
+A diversity readout based on co-occurrence alone cannot distinguish a maintained polymorphism from transient drift, high-mutation masking of competitive exclusion, or sequential replacement --- precisely the failure the empirical-ecology literature warns of (Siepielski \& McPeek 2010: coexistence ``cannot be observed directly''). Our own \S5.6 supplies an unusually literal demonstration: for 100,000 ticks Chronos passes every observational test we can put to it, and is nonetheless on its way to extinction the entire time.
+
+The field also agrees on the \textbf{default failure state}. Absent enforced negative frequency-dependence, artificial evolutionary systems characteristically converge or plateau (Stanley 2019). Walker \& Ofria (2012) give the hard mechanistic version in Avida: ``without the negative frequency-dependence\ldots{} populations converge to a single generalist genotype that performs all tasks.'' This is the failure-to-beat, and it is exactly what our frequency-blind soft-cost control reproduces on purpose (\S5.1): a flat or soft cost merely relocates the single best generalist.
+
+\subsubsection{2.3 The nearest prior art, and the provenance of our method}\label{the-nearest-prior-art-and-the-provenance-of-our-method}
+
+Three honesty obligations shape this subsection, because the naïve version of our claim would overreach.
+
+First, \textbf{NFD coexistence has already been demonstrated in a digital world.} Cooper \& Ofria (2003) made task-resources depletable in Avida, creating negative frequency-dependence (``tasks performed by fewer organisms were more valuable''), and evolved stable multi-genotype ecosystems across 69 populations; when they made resources non-limiting, ``all populations quickly became dominated by a single genotype\ldots{} the one calculated as having the highest absolute fitness.'' This is the closest existing manipulation-plus-control design in ALife and we do \textbf{not} claim priority over it. Zaman et al.~(2011) similarly maintained diversity by host-parasite NFD with treatment/control comparisons. Chronos differs on three specific axes, and we rest the contribution only on their conjunction: (i) an \textbf{intrinsic energy substrate with no assigned task}, versus Avida's rewarded logic tasks; (ii) \textbf{determinism / bit-reproducibility}, which makes the assay and its control differ in exactly one manipulated variable under an identical seed; and (iii) the \textbf{test type} --- a rare-morph invasion-from-rarity assay against a monoculture negative control (\S4.3--4.4), versus Cooper \& Ofria's environmental resource-perturbation read out through a Shannon-Weaver diversity index.
+
+Second, \textbf{the nearest recent methodological neighbour is not a coexistence test, and we say why.} Moreno, Rodriguez-Papa \& Dolson (2025) manipulate ecology, spatial structure, and selection pressure across digital-evolution systems and show that each leaves strong, identifiable signatures in the resulting phylogenies. Of everything published since our \S2 was drafted, this is the work closest to ours in \emph{spirit}: it intervenes on a world rather than merely observing one, and it reads the consequences out with a purpose-built instrument. The difference is what the instrument is asked to decide. A phylogenetic signature is a \emph{record} of what happened --- it can show that ecology shaped a lineage's history, but it is reconstructed after the fact and cannot, on its own, distinguish a polymorphism actively maintained against exclusion from one that persisted because nothing yet displaced it. An invasion-from-rarity assay makes the opposite move: it perturbs frequency \emph{now} and predicts the response in advance, and it is falsifiable in a single run by a control that fixates. The two are complementary --- signatures scale across systems in a way our assay does not, and our assay decides maintenance in a way signatures cannot. We also note that Chronos's \S5.6 is a direct caution to any purely retrospective readout: our own phylogeny over the first 100k ticks is the phylogeny of a population that was already dying.
+
+Third, \textbf{we did not invent the invasion assay.} The invasibility criterion --- each type must increase when rare --- is the gold standard of coexistence evidence in empirical ecology and modern coexistence theory (Chesson 2000; Siepielski \& McPeek 2010; Hart, Freckleton \& Levine 2018, whose grow-alone/grow-with-competitor design is the provenance of our monoculture control; Grainger, Levine \& Gilbert 2019), and its theoretical form is the mutual-invasibility apparatus of adaptive dynamics (Geritz et al.~1998). It is also a live and self-scrutinizing methodology rather than three canonical citations: Castledine, Padfield \& Buckling (2024) test the invasion criterion's own robustness in real microbial communities and find its stability estimates hold across levels of invader richness, which is the kind of external warrant our \S4.3 choice needs. Christie \& Searle (2023) explicitly endorse reciprocal-invasibility experiments as the test for NFD coexistence and reiterate that ``coexistence cannot be observed directly.'' Our novelty is the \textbf{transfer} of this causal design into a deterministic ALife world, coupled to the \(\sigma_{\alpha}\)\textless{}\(\sigma_{K}\) ``iff'' (\S2.4) --- not the criterion itself. We state this plainly to pre-empt the obvious objection.
+
+\subsubsection{2.4 The biology Chronos instantiates}\label{the-biology-chronos-instantiates}
+
+Our result is an in-silico demonstration of a known evolutionary condition, and we frame it as such. Adaptive-dynamics theory (Dieckmann \& Doebeli 1999; Geritz et al.~1998) shows that frequency-dependent competition can hold a population at a fitness \emph{minimum} --- an evolutionarily singular strategy that is convergence-stable but invadable --- where disruptive selection then splits it into coexisting branches. In the canonical Gaussian formulation, with a competition kernel of width \(\sigma_{\alpha}\) and a resource/carrying-capacity distribution of width \(\sigma_{K}\), the singular strategy is a \textbf{branching point iff \(\sigma_{\alpha}\) \textless{} \(\sigma_{K}\)}; when \(\sigma_{\alpha}\) \ensuremath{\geq} \(\sigma_{K}\) the equilibrium is a single cluster (one generalist) at the resource peak (Doebeli \& Dieckmann 2000). We take care to state this as the \textbf{Gaussian-kernel} condition --- kernel shape shifts the threshold (Baptestini et al.~2009) --- and to note that Chronos does not \emph{code} a Gaussian competition kernel; it realizes the \emph{condition} physically, through a size\ensuremath{\rightarrow}perception access trade-off under patch refugia that makes similar-sized cells compete hardest with their own kind (\S3.2, \S5.2). There is a further scope point that the Gaussian statement alone hides, and it matters for us specifically: the canonical \(\sigma_{\alpha}\)\textless{}\(\sigma_{K}\) threshold is derived for a \textbf{well-mixed} population, while Chronos is spatially structured by construction. Hauert \& Doebeli (2021) develop adaptive dynamics for structured populations and show that spatial structure has significant and varied effects on diversification, altering both the existence and the location of singular strategies relative to the well-mixed case. The consequence for our claim is a hedge we prefer to state in advance rather than concede under review: in a spatial world the well-mixed threshold is not the operative one, so an ``iff'' imported unchanged from the Gaussian model would be the wrong inequality applied to the wrong system. This is also why we make no attempt to read a numerical \(\sigma_{\alpha}\)/\(\sigma_{K}\) off our configuration. Our own pilot supports the caution empirically --- a 24-run sweep of \texttt{dispersal\_range} \ensuremath{\times} \texttt{patch\_period} found that the geometric ratio between them does \emph{not} predict branching (the same ratio yields a split, a monoculture, and an extinction in three different configurations), which is exactly the scale-dependent non-monotonicity the spatial theory anticipates. Rueffler et al.~(2006) supply the bridge from condition to morphs: disruptive selection maintains a polymorphism only when coupled to negative frequency-dependence, otherwise the extremes collapse to whichever single form best balances static costs --- the theoretical statement of our soft-cost failure. Finally, the life-history framing (\S3.3) rests on r/K selection (Pianka 1970; MacArthur \& Wilson 1967): a reproduce-on-surplus rule makes Chronos cells r-strategists by architecture. We cite this as the conceptual anchor while acknowledging the modern revision that density regulation, not the r/K dichotomy per se, drives the pattern (Reznick, Bryant \& Bashey 2002).
+
+That the underlying biology is known is not a weakness of the contribution but its frame. ALife has always valued \emph{synthesis over simulation} (Ray 1994), and the accepted value proposition of digital evolution is the ability ``to isolate potential drivers of a phenomenon and determine which ones are sufficient to produce a given result'' (Dolson \& Ofria 2021). A bit-reproducible, causally-tested, minimally-sufficient reconstruction of the \(\sigma_{\alpha}\)\textless{}\(\sigma_{K}\) condition is a contribution of exactly that kind.
+
+\subsubsection{2.5 The gap}\label{the-gap}
+
+The gap we claim is not merely asserted; it is measurable, and we measured it. Harvesting every work published since 2019 that cites any of this section's load-bearing references, plus eighteen keyword sweeps across both vocabularies, yields 14,489 works, from which 585 form a core corpus spanning the three regions above. Of those, only 40 use \emph{both} the ALife/digital-evolution vocabulary and the coexistence/invasion vocabulary, and the count never exceeds twelve in any single year. Directionally: \textbf{0.8\%} of the 257 ALife/OEE-side core works cite any coexistence-methodology anchor (Chesson; Siepielski \& McPeek; Hart et al.; Grainger et al.; Christie \& Searle), and \textbf{3.4\%} of the 328 coexistence-side works cite any ALife platform paper. The bridge between the two literatures is thin in both directions, and thin by a margin large enough that it is unlikely to be an artifact of indexing. (One caveat we state rather than hide: conference proceedings, where much ALIFE work appears, are indexed unevenly, so the ALife side of this count is a floor rather than a census.)
+
+To our knowledge, no prior deterministic ALife world has confirmed \emph{maintained} polymorphism by coupling a rare-morph invasion-from-rarity manipulation to a monoculture falsifier in an unassigned, continuous energy-physics substrate. Cooper \& Ofria (2003) came closest but used task rewards, an environmental perturbation, and a diversity index; the OEE metric program measures persistence and activity, not causal maintenance; the intrinsic-physics worlds (Tierra, Geb, Lenia) catalogue or narrate diversity rather than test it. Chronos imports the ecologist's invasion criterion into a bit-reproducible physics world and uses it to test the branching condition as an ``iff.'' The 2024 \emph{Artificial Life} OEE special issue explicitly calls for refined, causally-defensible exemplars (Packard et al.~2024); a very recent speciation simulation still leans on activity statistics rather than a coexistence assay (de Pinho \& Sinapayen 2026). Chronos is offered as one such exemplar: a move from narrating diversity to demonstrating why it persists.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. The Chronos World (Methods I --- the substrate)}\label{the-chronos-world-methods-i-the-substrate}
+
+Chronos is a deterministic, headless artificial-life world in which a population of unicellular agents lives, senses, moves, feeds, competes, reproduces, and dies under an energy budget and a seasonal environment. The design commitment that governs every result below is the \textbf{Substrate Law}: we specify the dish --- physics, energy flow, the genome's structure, mutation, and selection --- but never the behavior. There is no \texttt{seek\_food()}, no \texttt{cluster()}, no fitness function assigned to a task. Each agent carries a heritable sense\ensuremath{\rightarrow}act controller; whatever behavior appears has been found by selection, not written by the experimenter. This stance is what licenses us to read a radiation \emph{out of} the world rather than \emph{into} it.
+
+\subsubsection{3.1 Physics, energy, and the seasonal field}\label{physics-energy-and-the-seasonal-field}
+
+The world is a continuous 2-D torus of 200 \ensuremath{\times} 150 units, partitioned into a 10 \ensuremath{\times} 8 grid of regions for the seasonal and patch fields. A run is seeded with 600 random genomes and capped at a carrying ceiling of 9,000 cells. Time is discrete (ticks); a year is 1,500 ticks and seasons modulate local productivity across the region grid.
+
+Energy is the sole currency. A cell gains energy by \textbf{photosynthesis} (\texttt{photo\_gain\ =\ 0.22} per tick, scaled by local light/season) and by \textbf{predation/eating} (\texttt{eat\_gain\ =\ 0.80} on a successful attack). It spends energy on a \textbf{basal metabolic cost} (\texttt{basal\_cost\ =\ 0.018}), a \textbf{movement cost} (\texttt{move\_cost\ =\ 0.012} scaled by speed), a \textbf{brain cost} proportional to neural investment (\texttt{brain\_cost\ =\ 0.0010} per node), and the costs of attacking, forming bonds, and reproducing. Energy is bounded to \texttt{{[}0,\ energy\_cap\ =\ 1.5{]}}; a cell begins life at \texttt{start\_energy\ =\ 0.5} and can only take actions above \texttt{act\_threshold\ =\ 0.3}. Cells also age, with a hard ceiling \texttt{max\_age\ =\ 3000} ticks --- a ceiling that, as \S5.4 shows, is almost never the proximate cause of death.
+
+\subsubsection{\texorpdfstring{3.2 The body axis: \texttt{size} and its couplings}{3.2 The body axis: size and its couplings}}\label{the-body-axis-size-and-its-couplings}
+
+A cell's \textbf{body size} is a single heritable scalar with three physically-motivated couplings, all present before any experiment in this paper:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Speed} --- top speed scales as \texttt{max\_speed\ /\ \textbackslash{}ensuremath\{\textbackslash{}surd\}size} (\texttt{max\_speed\ =\ 0.45}), so \textbf{small bodies are fast}.
+\item
+  \textbf{Predation} --- a size advantage \texttt{size\_adv\_k\ =\ 0.8} in the attack resolution, so \textbf{large bodies hit harder}; the contest uses surface/volume scaling (\texttt{surface\_exp\ =\ 0.667}, \texttt{volume\_exp\ =\ 1.5}) with an escape term (\texttt{escape\_k\ =\ 1.5}) and a sharp win/lose function (\texttt{predation\_sharpness\ =\ 3.0}, \texttt{p\_max\ =\ 0.95}).
+\item
+  \textbf{Metabolism} --- basal upkeep scales with surface and volume, so \textbf{large bodies cost more to run}.
+\end{enumerate}
+
+The single addition that this paper turns on is a fourth coupling:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{Perception} --- \texttt{size\_perception\_k\ =\ 1.0} makes the \textbf{sensing radius scale with body size}: a larger cell detects prey and neighbours at greater range. At \texttt{size\_perception\_k\ =\ 0} the sensing neighbourhood collapses to the flat 3 \ensuremath{\times} 3 stencil of every prior version and the run is bit-identical to the anchor.
+\end{enumerate}
+
+The motivation for (4) is diagnostic, not decorative, and is developed in \S5.2: with only couplings (1)--(3), body size is a \emph{unitary performance} trait (a fast cell is fast regardless of who else exists), which --- as the theory in \S2/\S5.1 predicts --- cannot branch. Perception is the coupling that makes body size \emph{frequency-dependent}.
+
+\subsubsection{3.3 The cell rule that fixes the life history: reproduce-on-surplus}\label{the-cell-rule-that-fixes-the-life-history-reproduce-on-surplus}
+
+Reproduction is not scheduled; it is triggered. A cell \textbf{splits the moment its energy clears a surplus threshold}, paying \texttt{mate\_cost\ =\ 0.20}. This one rule makes the population \textbf{r-strategist by architecture}: surplus energy is spent on offspring, never banked into longevity. It is load-bearing for the whole paper --- it is why a higher age ceiling buys no additional lifespan, cells dying from ecology rather than old age (\S5.4), and it is the architectural fact that an earlier line of experiments identified as the reason a within-lifetime ``clock'' never evolves. For the radiation result it matters because it fixes \emph{when} competition happens: crowding is resolved at the moment of reproduction, on the local resource band a cell can reach and perceive.
+
+\subsubsection{3.4 Patch refugia with a fade-in warmup (the hard structure)}\label{patch-refugia-with-a-fade-in-warmup-the-hard-structure}
+
+The environmental structure that supplies negative frequency-dependence (\S5.1) is a \textbf{patch-refugia field}: productive gardens separated by low-food \textbf{dead-band corridors} (\texttt{patch\_mode\ =\ 1}, \texttt{patch\_period\ =\ 60}, \texttt{patch\_gap\ =\ 6}, \texttt{patch\_edge\ =\ 3}). The corridors are costly to cross, which localizes competition to within-patch resource bands and makes ``who else is nearby, and how far can I see'' a fitness-relevant question.
+
+Crucially, the barrier is \textbf{not imposed at birth}. A fade-in warmup ramps the dead-band food level from a survivable \texttt{patch\_dead\_food\_start\ =\ 0.5} down to a hard \texttt{patch\_dead\_food\ =\ 0.2} over \texttt{patch\_warmup\ =\ 20000} ticks. Every seed therefore \emph{establishes} a viable population first, and only then does the barrier harden to drive divergence --- without any per-seed tuning. (A later finding showed this soft-onset discipline is itself necessary: a hard barrier imposed from tick 0 starves founder populations below an Allee floor and kills roughly half of all worlds. Soft-onset-of-a-hard-mechanism is a substrate-hygiene rule, not a convenience.)
+
+One property of this design is worth flagging here because \S5.6 turns on it: once the warmup completes, the barrier is \textbf{hard forever}. In the disturbance-ecology vocabulary it is a \emph{press}, not a \emph{pulse} --- a permanent alteration of the abiotic environment rather than an acute, recoverable one, a distinction that is known to matter specifically for \emph{transient} community dynamics (Inamine et al.~2022). We did not choose a press deliberately; it is simply what a ramp-and-hold produces. \S5.6 reports what it costs.
+
+\subsubsection{3.5 Determinism and the bit-anchor}\label{determinism-and-the-bit-anchor}
+
+Chronos obeys the \textbf{Determinism Law}: \emph{same seed + same rules version + same event log \ensuremath{\Rightarrow} the same world.} A fixed seed reproduces a bit-identical world-hash, anchored at \texttt{212a0af86024aef6}, and this hash is verified (\texttt{-\/-check} PASS) to be preserved by every instrument and every new knob introduced here --- each new lever is written to be bit-identical to the anchor at its zero setting. This is the reproducibility backbone of the paper: the results are not a narrated run but an \textbf{auditable} one, replayable to the bit. Positions and the trigonometric lookup use a Q16.16 fixed-point scheme, but the controller's activation (tanh), the metabolic scaling (powf) and the seasonal field (sin) are 32-bit floating-point calls into the platform's maths library, so determinism holds per platform rather than across platforms. On the reference platform (macOS on Apple silicon) both anchors reproduce bit for bit across compiler versions; a Linux x86-64 build is internally deterministic (\texttt{-\/-check} passes) but yields different world-hashes, so the exact numbers reported here are those of the reference platform. The best configuration for the body-axis result is the single file \texttt{rules/exp\_v6\_patch\_percept.toml}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Method --- measuring radiation (Methods II --- the instruments)}\label{method-measuring-radiation-methods-ii-the-instruments}
+
+This is the methodological heart of the paper. A radiation claim is only as trustworthy as the instrument that could have killed it. We therefore treat mode-detection, causal confirmation, and the null control as first-class engineering, built and validated \emph{before} the verdict, and we report where an instrument caught us believing a result too early.
+
+\subsubsection{\texorpdfstring{4.1 Why a snapshot lies, and why \(\sigma\) and Sarle's BC lie}{4.1 Why a snapshot lies, and why \textbackslash sigma and Sarle's BC lie}}\label{why-a-snapshot-lies-and-why-sigma-and-sarles-bc-lie}
+
+Two naive measures of ``did the population split'' fail on this data, and the failures are not subtle. The \textbf{standard deviation} of a trait rises with skew, not just with bimodality. \textbf{Sarle's bimodality coefficient (BC)} is worse: on our own runs and in the guiding research it ranks a skewed-\emph{unimodal} distribution \emph{above} a true bimodal one (a \textasciitilde21\% false-positive rate in the reference studies). A \textbf{single 100k snapshot} is a third failure mode, because the split \emph{oscillates} between one, two, and three modes tick-to-tick; a lucky or unlucky tick misreads a persistent structure. Any honest measure must be (a) shape-based rather than variance-based and (b) time-averaged.
+
+\subsubsection{4.2 Triangulated, time-averaged mode counting}\label{triangulated-time-averaged-mode-counting}
+
+We count morphs three ways and require agreement:
+
+\begin{itemize}
+\item
+  \textbf{\texttt{valley\_depth(bins)}} --- the deepest normalized valley between the two tallest separated peaks of the trait histogram (0 = unimodal, 1 = a clean split). A cheap, deterministic bimodality depth.
+\item
+  \textbf{\texttt{gmm\_bic\_k(vals,\ kmax)}} --- a principled morph count from a 1-D Gaussian-mixture fit with \textbf{BIC model selection} over K = 1..3. The EM is fully deterministic (quantile initialization, a fixed 60 iterations, no RNG), so it preserves the anchor. This replaces the coarse genome-distance species labeler, which under-counted at \textasciitilde1 species per patch despite a visibly bimodal trait.
+\item
+  \textbf{Time-averaging} --- every measure is logged per sample and averaged over the \textasciitilde400 post-warmup samples of a 100k run, so the reported mode count is the persistent structure across time, not a single tick.
+\item
+  \textbf{Hartigan's dip} --- the sup-norm distance from the empirical CDF to the nearest unimodal CDF (Hartigan \& Hartigan 1985). Earlier drafts flagged this as the outstanding instrument upgrade; it is now implemented. Two properties make it the arbiter when the other two disagree: it is \emph{binning-free}, so unlike the valley depth it cannot be an artifact of a 16-bin histogram, and it is defined against unimodality itself rather than against a moment, so unlike Sarle's BC it cannot be fooled by skew. The statistic is computed by an exact, RNG-free procedure on the sorted sample; significance is obtained by a uniform-null bootstrap running on a \textbf{separate, fixed-seed} generator, so the p-value is reproducible run-to-run and the world's RNG stream --- and therefore the anchor hash --- is untouched. Our implementation is cross-validated bitwise against an independently written port of the same algorithm.
+\item
+  \textbf{A caution about GMM-BIC that we did not appreciate when we adopted it.} Across a 17-cell geometry sweep, restricted to the cells where the valley counter reads \emph{unimodal}, the GMM-BIC morph count tracks the live population at Spearman \textbf{+0.93}. That is a counter responding to how many cells there are rather than to how they are distributed. The mechanism is in the model selection: BIC penalises parameters as (3K\ensuremath{-}1)·ln(n), so as n grows the log-likelihood gain from a third component outruns a penalty growing only logarithmically, and K = 3 starts winning on samples that are merely skewed. The valley counter, being shape-based on a fixed histogram, carries no comparable n-dependence --- which is why the two counters disagree \emph{precisely where n is large}.
+
+  This is not a hypothetical. It accounts for three separate anomalies in this paper that we had recorded independently and without a common explanation: the two battery seeds that split on GMM-BIC but not on the valley counter (\S5.2) are the two \textbf{largest} populations in the battery; the food-glut ablation (\S5.4) still reads GMM-K = 2 at 5.5\ensuremath{\times} the baseline population while the valley counter reads a single mode; and the reverse failure in the collapse (\S5.6) occurs at the opposite end of n.~We therefore treat a GMM-BIC count \emph{unaccompanied} by the valley counter and the dip as uninterpretable, and we recommend the same to anyone using mixture-model selection as a diversity readout --- the count must be reported against the sample size that produced it.
+\item
+  \textbf{Viability floors} (added after the result in \S5.6, and the reason it exists). A mode count is only interpretable if the distribution it counts has absolute spread and the sample can support the fit. We therefore require, before a count is read as a split, that the trait standard deviation exceed an absolute floor and that the live population exceed a minimum. Both floors are \emph{stipulated} rather than fitted, and we report their sensitivity: the healthy phase of our best config carries a size spread of \textasciitilde0.17 and the collapsed phase \textasciitilde0.0016, two orders of magnitude apart, so a floor at 0.02 sits in the empty gap between the two regimes rather than at either edge. We say plainly why this matters in \S5.6: without the floors, the counters certify a split in a population of thirty cells with essentially no variance left. One restriction on their use belongs here rather than in a footnote, because we violated it ourselves and \S5.6 reports the consequence: a floored count is a \textbf{verdict}, and it must be computed by \emph{excluding} vetoed samples, not by scoring them zero. Scoring a vetoed sample zero asserts ``no split'' on a sample that by construction cannot support the claim, and it multiplies the population into the count --- which makes the resulting number unusable in any comparison whose other variable is population.
+\end{itemize}
+
+Validation of the counters on the best config (patch + warmup + \texttt{size\_perception\_k\ =\ 1}, seed 7, 100k): the \textbf{snapshot} reads size \texttt{modes\ 2\ ·\ GMM-K\ 2\ ·\ valley\ 1.00} and brain \texttt{modes\ 2\ ·\ GMM-K\ 3\ ·\ valley\ 1.00} --- two independent counters agree that both a body and a brain split are present, not a \(\sigma\) artifact. The \textbf{time-average} over 400 samples reads size \texttt{GMM-K\ 2.82\ /\ valley-modes\ 2.37} and brain \texttt{GMM-K\ 2.75\ /\ valley-modes\ 2.40} --- a persistent \textasciitilde2.5--2.8-morph structure, the honest measure of a split that oscillates 1\ensuremath{\leftrightarrow}2\ensuremath{\leftrightarrow}3.
+
+\subsubsection{4.3 The rare-morph invasion assay (the keystone)}\label{the-rare-morph-invasion-assay-the-keystone}
+
+Mode counting can show that two clusters \emph{exist}; it cannot show that they are \emph{maintained by selection} rather than being frozen drift or a transient. The causal test is an \textbf{invasion assay}, implemented as a pure-CLI experiment (\texttt{-\/-invasion\ size\textbar{}brain\ -\/-rebound\ N}) that uses only public fields, never touches a normal run, and preserves the anchor. The protocol:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Warm up to the radiated state (40k ticks).
+\item
+  \textbf{Clone} the world and \textbf{cull one morph} (below the axis median) down to \textasciitilde5\% of the population.
+\item
+  Watch for a \textbf{rebound} window (15k ticks) and measure the culled cohort's per-capita growth rate.
+\end{enumerate}
+
+The logic is the branching condition made operational: a morph maintained by \textbf{negative frequency-dependence} grows \emph{because it is rare} and returns to coexistence; a morph that is merely one tail of a drifting unimodal distribution runs to \textbf{fixation} or extinction.
+
+\subsubsection{4.4 The negative control that caught a false positive}\label{the-negative-control-that-caught-a-false-positive}
+
+The first version of the assay declared ``the rare morph rebounded'' --- and fired on the \textbf{anchor monoculture} too. The reason was a threshold artifact: culling below a \emph{static} median and then watching the whole population drift back across it \emph{looks like} a rebound even when the run is heading to fixation (the culled fraction ran to 1.000 as the ``common'' side went extinct). The fix, and the criterion used for every verdict in this paper, is to require \textbf{coexistence-return}: both morphs must survive, with the rare fraction bounded in {[}0.15, 0.85{]}. Under this criterion the anchor monoculture correctly \textbf{fixates and is rejected}. Reporting this is not a confession; it \emph{is} the credibility of the result. The negative control is the instrument that decides whether we are allowed to believe the positive.
+
+\subsubsection{4.5 The valley test and the cost-ablation}\label{the-valley-test-and-the-cost-ablation}
+
+Two further discriminating tests distinguish a \emph{disruptive} (branching) radiation from mere polymorphism:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Intermediate-fitness valley} --- cull the \emph{middle third} of the trait axis to \textasciitilde5\%. A disruptive radiation has an actively-selected-against intermediate, so the middle should fail to recover (go extinct when rare) while the extremes grow.
+\item
+  \textbf{Cost-ablation (brain axis)} --- raise the per-node \texttt{brain\_cost} and ask whether a \emph{cheap} morph gains frequency. This is the test that separates a genuine cheap-vs-expensive cognitive niche from a ``big vs bigger'' arms-race among already-elaborated brains.
+\end{itemize}
+
+\subsubsection{4.6 Durability criterion, and why no fixed horizon is safe}\label{durability-criterion-and-why-no-fixed-horizon-is-safe}
+
+All verdicts in \S5.1--\S5.5 are called at \textbf{100k ticks}, not 40k. An earlier soft-cost lever (\S5.1) looked like a win at 40k and \emph{collapsed} by 100k; 40k is long enough for a transient cluster to masquerade as a niche. Durability to 100k (\ensuremath{\approx} 66 seasons) was therefore adopted as the standing bar, and it is the bar every number in \S5 meets.
+
+The bar is wrong, and our own argument is what breaks it. The reasoning that retired 40k --- \emph{a horizon is untrustworthy if the system's characteristic collapse time is longer than the horizon} --- contains no clause that privileges 100k. \S5.6 reports what happens when the same config is run to 1M: every seed goes extinct between 166k and 262k, which is to say between 1.7\ensuremath{\times} and 2.6\ensuremath{\times} past the bar at which we were calling verdicts. We had convicted 40k of exactly this and then adopted 100k by the same reflex, which is choosing a horizon because it is longer than the last one that embarrassed us.
+
+We therefore replace the criterion rather than merely raise it. A fixed horizon cannot be justified from inside a run, because the only evidence that a horizon is long enough is a longer run. What \emph{can} be justified is a \textbf{stated horizon plus evidence about what lies past it}: report the window in which verdicts are called, run at least one configuration far beyond it, and report the trajectory rather than the endpoint. A result that holds ``to 100k'' is a claim about 100k. Whether it is a claim about the system depends on what the system does at 1M, and that is a question one has to actually ask. We recommend this as a reporting standard for diversity claims in artificial worlds generally, and we note it costs almost nothing --- the 1M runs behind \S5.6 took roughly ten minutes of wall clock.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Results}\label{results}
+
+\subsubsection{5.1 The law --- negative frequency-dependence is necessary}\label{the-law-negative-frequency-dependence-is-necessary}
+
+The organizing result, converged on independently by twelve research reports and confirmed against our own failure history, is a single condition: \textbf{a population branches only under negative frequency-dependence --- a type must compete hardest with its own kind.} Formally, the competition kernel must be narrower than the resource distribution, \(\sigma_{\alpha}\) \textless{} \(\sigma_{K}\). When that holds, being common is a disadvantage and rarity is an advantage, so an ancestral type is split into coexisting kinds that are actively maintained against invasion (for how long, see \S5.6). When it does not hold, the fitness set stays convex and a single best generalist remains optimal \emph{no matter how costly or consequential a trait is made.}
+
+This law retro-explains every prior failure in the arc:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Soft costs fail.} A ``diet\ensuremath{\rightarrow}brain'' two-currency tax looked like a win at 40k but \textbf{collapsed at 100k} --- a soft, linear, additive cost is frequency-\emph{independent}; it relocates the single optimum without ever making the generalist locally dominated. (This corrects an earlier essay that reported the diet\ensuremath{\rightarrow}brain cost as a success; at 100k it is a slow failure.)
+\item
+  \textbf{Bare \texttt{size} collapses.} Before perception was coupled in, size drove only speed and attack --- unitary performance traits. A fast cell is fast regardless of who else exists, so \(\sigma_{\alpha}\) stays wide and the axis cannot branch.
+\end{itemize}
+
+You cannot tax a generalist into a specialist. Diversity needs a \emph{reason to be rare}, and a reason to be rare is a property of the world's structure, not of a trait's price.
+
+\subsubsection{\texorpdfstring{5.2 Making the body matter --- \texttt{size\_perception\_k} moves the radiation onto the body axis}{5.2 Making the body matter --- size\_perception\_k moves the radiation onto the body axis}}\label{making-the-body-matter-size_perception_k-moves-the-radiation-onto-the-body-axis}
+
+Patch refugia plus the fade-in warmup already produced the first robust, sympatric split holding to 100k --- but it radiated on \textbf{cognition} (brain-size morphs), not bodies: the cognitive buffer absorbed the size-niche mismatch and shielded the body from divergent selection. Turning on the size\ensuremath{\rightarrow}perception coupling supplies the missing frequency-dependence on the body axis: once a larger body \emph{sees farther}, ``large-slow-farseeing hunter'' and ``small-fast-cheap autotroph'' become genuinely different strategies that exploit different resource bands under the patch structure, and the intermediate is beaten on both.
+
+The coupling strength \texttt{k} matters, and the dose-response is itself evidence that this is a real branching condition and not a knob tuned to taste:
+
+\begin{itemize}
+\item
+  \textbf{k = 1 (the sweet spot).} The full eight-seed battery, each seed carried to 100k and both morph counters time-averaged over the \textasciitilde400 post-warmup samples (the split oscillates 1\ensuremath{\leftrightarrow}2\ensuremath{\leftrightarrow}3 tick-to-tick, so a single snapshot under-counts):
+
+  {\def\LTcaptype{none} % do not increment counter
+  \begin{longtable}[]{@{}
+    >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+    >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+  \toprule\noalign{}
+  \begin{minipage}[b]{\linewidth}\raggedright
+  seed
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  pop @100k
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  valley modes (avg)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  GMM-K (avg)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  size \(\sigma\) (avg)
+  \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+  verdict
+  \end{minipage} \\
+  \midrule\noalign{}
+  \endhead
+  \bottomrule\noalign{}
+  \endlastfoot
+  123 & 120 & 2.17 & 2.80 & 0.046 & \textbf{split (both counters)} \\
+  7 & 185 & 2.37 & 2.82 & 0.147 & \textbf{split (both counters)} \\
+  42 & 497 & 2.37 & 2.90 & 0.075 & \textbf{split (both counters)} \\
+  99 & 68 & 2.02 & 2.79 & 0.096 & \textbf{split (both counters)} \\
+  5 & 875 & 1.50 & 2.68 & 0.032 & borderline (GMM strong, valley weak) \\
+  3 & 1852 & 1.02 & 2.72 & 0.019 & ambiguous (GMM-split, valley-unimodal) \\
+  11 & 1274 & 1.09 & 2.53 & 0.116 & ambiguous (GMM-split, valley-unimodal) \\
+  77 & 0 & --- & --- & --- & extinct \\
+  \end{longtable}
+  }
+
+  \textbf{Seven of eight seeds survive to 100k; four of the seven show a persistent body-axis polymorphism on both independent counters}, one is borderline, and two are ambiguous.
+
+  That was the count before the viability floors of \S4.2 existed. Re-scoring the same battery with them --- a sample contributes to a mode count only if the trait spread clears an absolute floor and the population can support the fit --- \textbf{the count falls from four to three.} Seed 99 is the one that drops: it is reported above as a clean dual-counter split, and it is a population of \emph{sixty-eight cells} at 100k, below the floor for 31 of its 400 post-warmup samples, with its floored valley counter falling to 1.84. The floors were built to catch a counter certifying a split in a dying population (\S5.6), and the first thing they caught was a seed in this table. We report both numbers rather than quietly substituting the second, because the difference between them is the methodological point: \textbf{4 of 7 is what the counters say, 3 of 7 is what the counters say once they are required to be about something.}
+
+  Sensitivity, since the floor value is stipulated: at a spread floor of 0.01 the count is 3 (123, 7, 42); at 0.02 it is 3; at 0.04 it is 2, seed 123 dropping as well. The verdict is stable across the middle of the plausible range and degrades gracefully at the strict end, which is what we would want; we adopt 0.02 and report the rest. (Seed 77 also died in the historical brain-axis battery under a different lever, which marks it as founder fragility rather than a perception effect.) We report the ambiguity rather than smoothing it: GMM-BIC alone reads \ensuremath{\geq}2 in all seven survivors, but for seeds 3 and 11 the valley counter stays at \textasciitilde1.0, meaning GMM-BIC is over-splitting a skewed-but-unimodal distribution exactly as \S4.1 warns. The disagreement is the reason we triangulate, and it is better evidence for the method than unanimity would have been.
+
+  One pattern in this table we did not anticipate, and which \S5.6 turns out to explain. \textbf{The four clean splits are the four smallest populations} (68--497 cells) and \textbf{the three unclear seeds are the three largest} (875--1,852). The rank separation is complete, with no overlap. Read alongside \S5.4's food-glut ablation --- where relaxing competition also dissolved the split --- it is tempting to conclude that whatever supplies the reason to be rare is also what keeps the population small. We flag the pattern but stop short of that conclusion, for two reasons. First, it varies \emph{seed} at fixed geometry, and a pre-registered sweep that varies the geometry instead does \textbf{not} reproduce it: across eighteen garden-geometry cells the association between population and branching is weakly \emph{positive}, not negative. Second, part of the apparent pattern is instrumental --- \S4.2's sample-size caution applies here directly, and the three large-population seeds are exactly the ones where the two counters disagree. What we can say is narrower: the reporting configuration is not the most viable geometry available, and the relationship between carrying capacity and branching in this substrate is unresolved and worth mapping.
+\item
+  \textbf{k = 2 (too strong):} an \textbf{arms-race to big} --- sizes inflate to \textasciitilde1.9--2.4, mostly big-monoculture (size modes 1); only seed 7 splits and seed 5 goes extinct. Unconditional far-sight makes big always best \ensuremath{\rightarrow} directional, not disruptive.
+\item
+  \textbf{\texttt{perception\_cost} (stacking a tax on the hard lever):} net negative and abandoned. At k = 1 + cost 0.002, body-splits dropped from 3/4 to 2/4 (it suppressed seed 123's split) and survival fell (seed 7 \ensuremath{\rightarrow} pop 64). Taxing far-sight over-corrects back toward a small-monoculture, removing the very peak it was meant to balance.
+\end{itemize}
+
+The rule earned three times over: \textbf{do not stack costs on the hard lever.} \texttt{size\_perception\_k\ =\ 1}, alone, is the winner (\texttt{rules/exp\_v6\_patch\_percept.toml}). This is the proto-grass-autotroph vs proto-microbe-hunter radiation the world had never reached, now on both the body and the cognitive axis, varying by world, and sympatric. How long it lasts is the subject of \S5.6. {[}Figure 1: the body-axis split over time.{]}
+
+\subsubsection{5.3 The causal proof --- invasion assay, valley, and the negative control}\label{the-causal-proof-invasion-assay-valley-and-the-negative-control}
+
+Mode counts establish that the clusters exist; the invasion assay establishes that selection maintains them.
+
+\textbf{Frequency-dependence (rare-morph invasion).} In every real split the culled rare morph's per-capita growth is strongly positive while the common morph stalls or declines, and the population returns to coexistence:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+run
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+rare growth/tick
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+common growth/tick
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+rare fraction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verdict
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+split (percept k=1) s7 · SIZE & \textbf{+1.35e-4} & \ensuremath{-}7.97e-5 & 0.05 \ensuremath{\rightarrow} 0.55 & real maintained niche \\
+split s7 · BRAIN & \textbf{+1.40e-4} & \ensuremath{-}4.59e-5 & 0.03 \ensuremath{\rightarrow} 0.32 & real maintained niche \\
+split s42 · SIZE & \textbf{+1.32e-4} & +2.9e-6 & 0.05 \ensuremath{\rightarrow} 0.26 & real maintained niche \\
+\textbf{control} (anchor monoculture) s7 · SIZE & +2.36e-4 & \ensuremath{-}\ensuremath{\infty} (extinct) & 0.05 \ensuremath{\rightarrow} \textbf{1.00} & \textbf{fixation --- not a split} \ensuremath{\checkmark} \\
+\end{longtable}
+}
+
+Read the control row carefully, because it carries the methodological point of this subsection and it is easy to read past. The monoculture's rare cohort grows at \textbf{+2.36e-4/tick --- faster than any of the three real morphs} (+1.32 to +1.40e-4). If growth-when-rare were the criterion, the control would pass more convincingly than the treatments, and we would have reported a radiation in a population that has none. So the honest statement is not that positive rare-morph growth is the signature of negative frequency-dependence. \textbf{Growth when rare is necessary but not sufficient.} In a population running to fixation, the shrinking side's per-capita rate can be strongly positive on the way to being replaced; a cohort that is disappearing can be growing.
+
+The \textbf{discriminating variable is return to coexistence} --- whether both morphs persist with the rare fraction bounded in {[}0.15, 0.85{]} once the manipulation is released. On that measure the three real splits return (0.05 \ensuremath{\rightarrow} 0.55, 0.03 \ensuremath{\rightarrow} 0.32, 0.05 \ensuremath{\rightarrow} 0.26) and the anchor monoculture runs to 1.000 as the other side goes extinct, and is correctly rejected (\S4.4). We state it this way round deliberately: the headline number in the table above is the \emph{smaller} one, and a referee comparing rows would otherwise reach the objection before we did.
+
+\textbf{The intermediate-fitness valley.} Culling the middle third confirms disruptive (not directional) selection on both axes and both seeds: the middle goes extinct when rare while the extremes grow. Mid-brain seed 7: middle \textbf{extinct} (0.023 \ensuremath{\rightarrow} 0.000), the rest grows +1.65e-5. Mid-brain seed 42: \textbf{extinct}. Mid-size seed 7: \textbf{extinct}. The intermediate is actively selected against --- the textbook disruptive signature. {[}Figure 2: the invasion assay --- rebound-to-coexistence for the real morph, fixation for the monoculture control, extinction for the rare intermediate.{]}
+
+\textbf{Triangulation.} The three independent lines agree: two counters (valley + GMM-BIC) see a \textasciitilde2.5-morph structure sustained across the measured window (\S4.2), the invasion assay shows growth-when-rare with return to coexistence, and the valley test shows an actively-selected-against middle. Together they are the causal proof that the body-size split is a \textbf{real, actively maintained, disruptive radiation} while it lasts --- not frozen drift and not a \(\sigma\) artifact. The maintenance is causal; the \textbf{duration is not}: \S5.6 shows that at 1M ticks every one of these runs is extinct, so ``maintained'' here means actively sustained against invasion during the window, not permanent.
+
+\subsubsection{\texorpdfstring{5.4 Controls and ablations --- what the diversity is \emph{not} bought with}{5.4 Controls and ablations --- what the diversity is not bought with}}\label{controls-and-ablations-what-the-diversity-is-not-bought-with}
+
+Two ablations rule out the obvious alternative explanations (seed 7, best config, 40k; baseline: pop 364, mean death age 5 ticks, a clear body split --- size modes 3, GMM-K 3, \(\sigma\) 0.19, range 0.74--1.35). Both are committed as single-key deltas from the reporting config (\texttt{rules/exp\_v6\_ablate\_maxage\_x10.toml}, \texttt{rules/exp\_v6\_ablate\_photoglut\_x10.toml}) and every number here regenerates from them; artifacts and commands in \texttt{chronos/findings/v7\_ablation\_regen/}:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{max\_age\ \textbackslash{}ensuremath\{\textbackslash{}times\}\ 10} (3,000 \ensuremath{\rightarrow} 30,000) \ensuremath{\rightarrow} no change.} Cells die young from starvation and predation, not old age: mean death age holds at \textasciitilde4 ticks against a ceiling six thousand times higher, and the population and split are unmoved (pop 528, split intact). The age ceiling is essentially never the proximate cause of death, which is the operational signature of the r-strategist architecture of \S3.3. Diversity is not bought with longevity.
+\item
+  \textbf{\texttt{photo\_gain\ \textbackslash{}ensuremath\{\textbackslash{}times\}\ 10} (a food glut, 0.22 \ensuremath{\rightarrow} 2.2) \ensuremath{\rightarrow} more cells, \emph{longer}-lived, and \emph{less} split.} The glut raises the population roughly 5.5-fold (364 \ensuremath{\rightarrow} \textasciitilde2,000) and, as competition relaxes, mean life \emph{lengthens} (death age 5 \ensuremath{\rightarrow} 9). Yet the body split \textbf{erodes}: size variance collapses (\(\sigma\) 0.19 \ensuremath{\rightarrow} 0.04) and the distribution reverts toward a single mode. A richer world buys more biomass and more lifespan and \emph{less} diversity. Diversity is emphatically not bought with food or time --- if anything a resource glut dissolves the very competition that supplies the reason to be rare.
+\end{itemize}
+
+The radiation is therefore not a by-product of lifespan, food abundance, or run length: a tenfold age ceiling changes nothing, and a tenfold food glut --- far from helping --- \emph{weakens} the split even as it multiplies cells and extends lives. It is the \textbf{frequency structure} the patch world imposes, exactly what the law in \S5.1 predicts. (These ablation numbers were regenerated on the reporting config; an earlier draft asserted a food glut \emph{shortens} life, which does not reproduce here --- the glut lengthens life while eroding the split, a cleaner and stronger form of the same conclusion.)
+
+We previously framed the glut result defensively, as ruling out a confound. It is better read positively, as evidence about the \emph{kind} of system Chronos is. Enrichment destabilizing coexistence is not a quirk of our world; it is the \textbf{paradox of enrichment}, one of the oldest established results in theoretical ecology, and the fact that a substrate we built out of energy accounting and local physics reproduces it unprompted is a point in the substrate's favour. The world was not told that abundance dissolves niche structure. It behaves like an ecosystem rather than like a simulation with a bug, and that is a stronger claim than ``diversity is not bought with food.''
+
+It also identifies an axis with \textbf{two} edges, only one of which we characterized. Too rich and the split dissolves into a well-fed generalist; \S5.6 shows that too poor and the population dies. Chronos sits on a ridge between a monoculture and an extinction, and the published configuration sits somewhere on it without our ever having mapped where. The empirical analogue is direct: in a serial-dilution ecosystem, Erez et al.~(2020) find that diversity is controlled by the \emph{supply regime} and the trade-offs it exposes, not merely by the amount supplied. Mapping the ridge --- barrier hardness against enrichment, with viability and branching reported jointly --- is the experiment this ablation implies and which we have not yet run.
+
+\subsubsection{5.5 The brain caveat --- honest scope}\label{the-brain-caveat-honest-scope}
+
+The cognitive (brain-size) axis is \emph{also} a genuine polymorphism: it passes both frequency-dependence (rare-morph invasion +1.40e-4/tick, return to coexistence) and the valley test (mid-brain morphs go extinct when rare). But the \textbf{cost-ablation} disqualifies it from the stronger claim. Raising \texttt{brain\_cost} does not promote a cheap morph; it kills the population, and the survivors are \emph{larger}-brained:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\texttt{brain\_cost}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+pop @ 40k
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+brain range @ 40k
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+pop @ 100k
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.0010 \emph{(baseline)} & 364 & 76--107 nodes, modes 3 & 185 \\
+0.0012 & 150 & \textbf{108--117 nodes} (\emph{both bounds higher}) & \textbf{extinct} \\
+0.0014 & \textbf{extinct} & --- & extinct \\
+\end{longtable}
+}
+
+\emph{(Table regenerated 2026-07-30 from committed configs --- \texttt{rules/exp\_v6\_ablate\_brain\_*.toml}, seed 7,
+artifacts in \texttt{chronos/findings/v7\_ablation\_regen/}. An earlier version of this table reported pop 380
+and 86 from a run whose configuration was not preserved, and which reproduces at neither horizon; the
+discrepancy was visible in this paper, since \S5.4 reports 364 for the same config and seed that this
+table reported as 380. The direction and the argument are unchanged. One row changes substantively:
+\texttt{brain\_cost\ =\ 0.0012} survives 40k and is \textbf{extinct by 100k}, so the earlier table recorded as a
+survivor a configuration that does not survive the horizon \S4.6 adopts --- the same error \S4.6 is about,
+found inside our own results.)}
+
+There is no cheap morph to promote, and the reason is architectural rather than biological. Brain cost is charged on total complexity --- nodes \emph{plus} enabled connections --- and every cell begins with 22 structural I/O nodes before any evolution, so a 76-node brain is already far above the floor. More decisively, new nodes arise only by the NEAT \textbf{node-split} operator: an existing enabled connection is disabled and replaced by two connections routed through a new node, so each event adds a node and a net connection, and there is \textbf{no inverse operator}. Topological complexity in this genome can climb and cannot descend.
+
+That is a ratchet meeting a linear tax, and it determines the outcome in advance. Raising \texttt{brain\_cost} cannot select \emph{downward} along the complexity axis, because the downward direction is mutationally unreachable; it can only push the whole population past its energy break-even point. Extinction is the expected result, not a surprising one, and the survivors are larger-brained because at a higher price only cells whose brains repay their cost survive at all --- a filter on brain \emph{quality}, not a shift in brain \emph{size}.
+
+The consequence for the claim is a real weakening, and we prefer to state it rather than let the null do work it cannot do. \textbf{A cost ablation cannot test the expensive-tissue hypothesis in a genome that has no route to cheap.} \S5.5's null is therefore uninformative about whether a cheap-vs-expensive cognitive niche exists in this world; it is informative only about what happens when you tax an irreversible structure. Testing the hypothesis properly requires a topology-\emph{deletion} mutation so the cheap direction becomes reachable, or taxing nodes and connections separately to see whether the two components of complexity are independently selectable. Neither exists yet. Until one does, we report the brain axis as a real maintained disruptive polymorphism that is \textbf{``big vs bigger''}, and we keep the headline on the body axis, where all three disruptive signatures are present \emph{and} a genuine cheap-vs-costly trade-off (small-fast-cheap vs large-slow-expensive) is reachable in both directions.
+
+\subsubsection{5.6 The radiation is a bounded transient --- and what kills it}\label{the-radiation-is-a-bounded-transient-and-what-kills-it}
+
+Every verdict above is called at 100k ticks. Because Chronos is bit-reproducible, we were able to ask the
+obvious follow-up question cheaply: what happens if the run simply continues? We extended the reporting
+configuration (\texttt{rules/exp\_v6\_patch\_percept.toml}) to 1M ticks on the four seeds \S5.2 reports as clean
+dual-counter splits. The answer is that the radiation does not last.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+seed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+peak pop (tick)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+post-warmup peak
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+pop @100k
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+pop @200k
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{extinct at}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+123 & 2,562 (1.6k) & 1,038 (20.0k) & 120 & 0 & \textbf{166,200} \\
+99 & 2,448 (2.2k) & 1,148 (28.6k) & 68 & 0 & \textbf{168,400} \\
+42 & 2,104 (1.6k) & 1,264 (20.2k) & 497 & 44 & \textbf{215,600} \\
+7 & 2,131 (3.6k) & 1,142 (20.2k) & 185 & 28 & \textbf{262,400} \\
+\end{longtable}
+}
+
+All four go extinct, between 1.7\ensuremath{\times} and 2.6\ensuremath{\times} past the horizon at which we were calling verdicts. {[}Figure 5a: the four trajectories, with the 100k verdict line and the extinction ticks.{]} The
+trajectory has two peaks: a founder bloom of \textasciitilde2,100--2,560 cells in the first few thousand ticks, while the
+dead bands are still soft, and a second, roughly half-sized local maximum just as the warmup ramp completes
+near tick 20,000. Everything after that is decline. The 100k verdicts of \S5.2--\S5.5 are all taken on the way
+down, and the hardened barrier supports roughly half the population its soft-onset phase did.
+
+That the run reproduces is not incidental to the claim. These extinctions were first found by an independent
+analysis using the pre-built binary; they were then reproduced tick-for-tick from a fresh source build on a
+different toolchain, with both anchor hashes (\texttt{212a0af86024aef6}, \texttt{27cc692fac95d2d0}) verified bit-identical
+beforehand. The 20k--100k window of the 1M runs also reproduces the published battery numbers of \S5.2
+exactly. It is the same world; the only difference is that we kept looking.
+
+\textbf{The lever is not the cause: a four-configuration control.} The obvious worry is that the coupling this
+paper is about is also what empties the world. It is not. Running each variant to 1M on two seeds {[}Figure 5b{]}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+configuration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+seed 7
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+seed 42
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+patch + perception (the reporting config) & extinct 262,400 & extinct 215,600 \\
+patch, \textbf{perception off} (\texttt{size\_perception\_k\ =\ 0}) & extinct 228,600 & extinct 441,200 \\
+patch, \textbf{softer barrier} (\texttt{patch\_dead\_food\ =\ 0.35}) & extinct 149,000 & extinct 3,200 \\
+\textbf{no patch} (\texttt{patch\_mode\ =\ 0}), perception on & extinct 364,800 & \textbf{alive at 1M} (pop 2,243) \\
+\end{longtable}
+}
+
+Extinction happens with the lever off. It happens \emph{sooner} with a softer barrier. The single configuration
+that survives a million ticks is the one with no barrier at all --- and it is also, from \S5.2's dose-response,
+the configuration with the weakest split. So \S5.2's causal claim stands untouched, and a different and
+more uncomfortable conclusion follows: \textbf{the structure that supplies the reason to be rare is the same
+structure that eventually empties the world.} Patch refugia localize competition, which is what narrows the
+effective competition kernel and permits branching; the dead bands that localize it also cap total carrying
+capacity. In this substrate we have not found a way to have one without the other. \S5.2's rank ordering
+anticipated this without our noticing: the seeds that split cleanly are the small-population seeds, and the
+large-population seeds do not split.
+
+\textbf{How it dies, and one diagnosis we tested and rejected.} The natural mechanistic hypothesis, and the one we
+first entertained, is a demographic Allee effect: growth positive at healthy densities, negative below some
+threshold, with extinction a stochastic excursion into the trap rather than a scheduled decline. It is an
+attractive story and the data do not support it. Estimating per-capita growth by binning on \emph{current}
+density does appear to show it --- but that estimator is biased in a fluctuating series, because a low-density
+state is only ever sampled from a population that has not yet died, so low densities spuriously appear to
+rebound while high densities, typically fluctuation peaks, spuriously appear to revert. Reading the sign off
+that estimator is unsafe in either direction.
+
+The assumption-free test settles it. Over the whole post-warmup window the population trend is negative and
+approximately linear in every treatment seed (ordinary least squares: \ensuremath{-}5.1, \ensuremath{-}6.1, \ensuremath{-}5.7 and \ensuremath{-}2.4 cells per
+1,000 ticks for seeds 123, 99, 42 and 7), and among consecutive samples taken \emph{above} 100 cells --- well clear
+of any plausible floor --- declines outnumber increases in every seed. There is no healthy plateau that the
+population occasionally falls out of. It is descending throughout, from the moment the barrier hardens.
+Extinction here is closer to scheduled than to waited-for, and the plain reading we had initially set aside
+is the correct one: the hardened barrier makes the world too poor to sustain the population it created.
+By contrast the surviving no-barrier world is essentially flat (\ensuremath{-}0.06 cells per 1,000 ticks over 980k ticks)
+and never drops below 1,138 cells.
+
+One correlate presented itself, and we tested it rather than reporting it. The survivor carries a predator
+guild of 9.4\% of population against 16.3--26.6\% in every world that died, and is producer-dominated (72.2\%
+against 31.4--52.9\%). That contrast is large enough to suggest trophic load governs how much biomass the
+substrate can carry. So we set a price on predation --- a substrate change to the energetics of attacking,
+with the grid declared before running and the whole grid reported --- and asked whether a world engineered to
+the survivor's composition survives. \textbf{It does not.} Raising \texttt{attack\_cost} does cap the guild, to 8.5\% and
+2.3\% against 16--27\% elsewhere, bracketing the survivor's 9.4\%; but the 8.5\% world dies at tick 136,400,
+\emph{earlier} than its own 215,600 baseline, and the 2.3\% world persists only at mean population 245 with a
+coefficient of variation above 1 and a third of its samples below a hundred cells. The survivor differed
+from the dying worlds in two respects at once --- no barrier, and a small predator guild --- and isolating the
+second shows it was not the operative one.
+
+Two further substrate levers were tested the same way and are likewise not the channel. Mutation rate is
+not: halving the world's mutagenicity, a decisive test for mutational meltdown in a long-running asexual
+population at low density, makes extinction 47\% and 79\% \emph{earlier} rather than later, while demonstrably
+having power (mean population rises fivefold). Garden geometry, by contrast, \emph{is}: across an eighteen-cell
+sweep of patch pitch against corridor width, nine cells survive to 300k, several with populations an order
+of magnitude larger and far steadier than the reporting configuration --- which is itself one of the worst
+cells in the grid, dying on both seeds. \textbf{The collapse is a carrying-capacity problem set by barrier
+geometry}, not by mutation load and not by trophic composition.
+
+The same sweep then answers a question we had not set out to ask, and the answer is the less comfortable
+one. Ranking the eighteen cells by mean population against the morph count the same runs produce, the
+association is strongly \textbf{negative}: Spearman \ensuremath{-}0.80 on the raw valley counter, and \ensuremath{-}0.75 when the viability
+floors of \S4.2 are applied as a filter. The geometries that carry large steady populations are precisely the
+ones that do not split. The four largest populations --- 2,125, 2,027, 1,546 and 1,410 cells --- carry
+time-averaged counts between 1.19 and 1.43, while every count above 2.1 in the grid sits in a population
+under seven hundred. Exactly one cell of eighteen is both viable on the pre-declared criterion and splitting,
+and its sibling seed dies faster than anything else in the sweep (tick 46,200).
+
+That aligns the geometry sweep with three results we had recorded separately and without a common cause.
+\S5.2's rank ordering: the battery seeds that split cleanly are its smallest populations, and the seeds that
+do not split are its largest. \S5.4's food glut: enrichment erodes the split from the rich side. And a fourth
+pre-registered grid, whose prediction was fixed before running: the battery's non-splitting seeds outlive its
+splitting seeds, median extinction 312,200 against 192,000. Within this configuration family, then, carrying capacity and branching trade against each other. We tested whether that exchange is general with a fifth grid, pre-registered before any run: a 5 \ensuremath{\times} 4 factorial of patch pitch against corridor width (40 runs to 300k ticks, analysed at the level of the twenty geometries with the two seeds averaged). \textbf{It did not replicate.} Across the eighteen geometries with a defined outcome, the association weakened to Spearman \ensuremath{-}0.455 (p = 0.058) on the valley counter and reversed sign on the GMM-BIC counter (+0.325, p = 0.19); neither pre-registered partial effect was detectable, and every coefficient of the pre-registered regression had a confidence interval spanning zero. Restricted to the first sweep's parameter box the relation holds (\ensuremath{-}0.83, n = 6 geometries, p = 0.042); it breaks when narrow corridors and small pitches are added. Two cautions follow: the eighteen cells of the first sweep are nine geometries \ensuremath{\times} two seeds rather than eighteen independent points, and the two mode counters can disagree about the sign of a cross-geometry trend. We therefore claim the exchange only for the regime we characterized, not as a property of the mechanism, and we do \textbf{not} claim the durability problem is tractable by tuning geometry. \S7 says what experiment would settle whether the exchange can be broken.
+
+\textbf{The instrument fails here too, and that is the more portable finding.} \S4.1 argues that \(\sigma\) and Sarle's BC
+lie. The collapse shows that the valley + GMM-BIC pair we replaced them with has its own blind spot. Through
+seed 7's decline the time-averaged counters keep reporting \textasciitilde2.5 morphs while the size spread falls from a
+peak of 0.172 to 0.0016 --- a hundredfold collapse --- in a population of about thirty cells heading to zero. A
+separation of ±0.002 among thirty dying cells is not a polymorphism, and no shape-based counter can know
+that, because \textbf{shape-based counters are scale-free by construction}: they read the form of a distribution
+and cannot see whether it has any absolute width, or whether there are enough individuals for the question
+to mean anything. This is the reason for the viability floors of \S4.2, and it generalizes past our
+implementation: any mode-count reported for an artificial world should be accompanied by the absolute trait
+spread and the population it was computed on, or it cannot be interpreted.
+
+\textbf{And then the repair failed the same way, in the opposite direction.} Our first scoring of the geometry
+sweep folded the viability floors into the mode count by averaging the floored count over \emph{all} post-warmup
+samples, so that a vetoed sample contributed zero. That quantity is not a mode count. It is the product of a
+mode count and the fraction of samples that cleared the floor, and the second factor is a viability measure ---
+which we then correlated against population. The arithmetic is worth stating because the failure is easy to
+reproduce elsewhere: with the floors folded in, the correlation against population reads +0.25 and appears to
+show no trade-off at all; the branching factor alone reads \ensuremath{-}0.80 and the floor-pass fraction alone +0.84, and
+the two cancel. We had caught GMM-BIC counting the crowd at large n (\S4.2); the floor we built to stop it
+taught the valley counter to count the crowd at small n, and that artifact briefly told us the within-sweep trade-off above did not exist. The floors remain correct as a \emph{verdict} --- a split among thirty dying cells should not
+count, which is what they were built for --- but a verdict with viability inside it cannot also serve as a
+branching variable in a comparison against viability. Two jobs, one number, and it can only do one of them.
+The general form of the lesson, and the reason we report it rather than quietly fixing the script: \textbf{when you
+repair a metric, check what the repair correlates with before you correlate the metric with anything.}
+
+\textbf{What this does and does not change.} Nothing causal in \S5.1--\S5.5 depends on permanence. Negative
+frequency-dependence is still necessary for branching; the dose-response still fails on both sides; the
+invasion assay still shows growth-when-rare with return to coexistence; the monoculture control still fires;
+the ablations still rule out longevity, food and time. What does not survive is ``durable'', ``persistent'' or
+``coexist stably'' as unqualified claims. The accurate description of the result is a \textbf{bounded,
+causally-maintained polymorphism}: real while it lasts, maintained by the mechanism we identify, and
+co-terminous with the substrate that maintains it. We think this is the more useful object. A radiation that
+is proven real, proven temporary, and whose collapse is traced to the very structure that produced it says
+more about what these worlds are than a radiation reported at a horizon chosen for convenience.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Limitations}\label{limitations}
+
+We state the boundaries of the claim plainly, because the paper's argument is that a diversity result is only worth as much as the honesty of its scope.
+
+\textbf{One world family, one substrate.} The branching condition \(\sigma_{\alpha}\) \textless{} \(\sigma_{K}\) is general adaptive-dynamics theory, but our \emph{demonstration} lives in a single energy-physics substrate and a single mechanism for inducing frequency-dependence --- body size coupled to perception range under patch refugia. We show that this condition is \textbf{sufficient} here, and that it is \textbf{necessary across our own failure set} (every soft-cost and unitary-performance attempt failed exactly as the condition predicts). We do \textbf{not} show it is the only route to radiation, nor that the result transfers unchanged to other substrates. Generality across substrates is a conjecture the paper motivates, not a result it establishes.
+
+\textbf{Perception is a valid but noisier channel.} The guiding research identifies size-gated, separately-depletable resource classes (a size-structured competition kernel) as the \emph{cleanest} \(\sigma_{\alpha}\) \textless{} \(\sigma_{K}\) lever --- the canonical finch-beak / cichlid / stickleback mechanism. Our size\ensuremath{\rightarrow}perception coupling is a principled \emph{sibling} of that mechanism (bigger sees farther \ensuremath{\Rightarrow} size-gated access \ensuremath{\Rightarrow} localized interaction \ensuremath{\Rightarrow} narrowed \(\sigma_{\alpha}\)), but it is a noisier implementation. A referee is right to note that the cleaner lever would be a stronger, refugia-independent demonstration; we flag it as the priority follow-up rather than claim perception is the definitive channel.
+
+\textbf{Small populations, and a counter that disagrees with itself.} The radiated populations run low (\textasciitilde70--500 cells), which limits statistical power and raises the variance of any single seed's outcome. The robustness battery earlier drafts described as outstanding has since been run in full: eight seeds carried to 100k under the reporting config, both counters time-averaged (\S5.2). Seven of eight survive to 100k; four of the seven split on both raw counters and \textbf{three} survive the viability floors of \S4.2, seed 99 failing on a population of 68 cells. The claim rests on a larger and better-measured N than ``3 of 4 seeds at 40k'', and on a stricter criterion than either. The honest residual is no longer an unrun battery but a \textbf{counter disagreement}: GMM-BIC reads \ensuremath{\geq}2 in all seven survivors while the valley counter stays at \textasciitilde1.0 for seeds 3 and 11. \S4.2 now identifies why --- those are the two largest populations in the battery, and GMM-BIC's morph count in this world is substantially a function of sample size (Spearman +0.93 against population, within cells the valley counter calls unimodal). The disagreement is therefore not a coin-flip between two equally-good counters; it is one counter failing in a direction we can now predict. We prefer this limitation to the one it replaces --- it is evidence about our instruments rather than an admission about our coverage --- but it does bound the result: on the strict dual-counter criterion the polymorphism is a majority-of-survivors phenomenon, not a universal one.
+
+\textbf{Durability, and the horizon.} This is the sharpest limitation and it is now a measured one rather than a suspicion. Every seed in the reporting configuration goes extinct between tick 166k and 262k (\S5.6). The paper therefore claims a \emph{bounded} polymorphism and makes no claim of indefinite coexistence in this substrate; whether any Chronos configuration supports it remains open, and the one configuration that survives 1M ticks is the one with the weakest split. The geometry sweep of \S5.6 begins to map the ridge whose two edges \S5.4 and \S5.6 had separately characterized. Within that sweep it shows a \textbf{trade-off rather than a window}: population and morph count run against each other at Spearman \ensuremath{-}0.80 across nine geometries and two seeds, and only one run is both viable and splitting. A wider pre-registered grid did not confirm the exchange across geometries (Spearman \ensuremath{-}0.455, p = 0.058, with the second counter reversing sign), so we do not know whether it is a property of this substrate, of one region of its parameter space, or of frequency-dependence realized through spatial barriers in general. The distinction matters more than anything else left open here: the first two are limitations of Chronos, the third would be a limitation of the design pattern.
+
+\textbf{A mechanism we localized but did not derive.} We report \emph{that} the world dies, that the barrier rather than the perception coupling is implicated, and that the channel is the carrying capacity set by barrier geometry --- all on controlled evidence, with two competing accounts excluded on pre-registered reads. Mutational meltdown is rejected: halving the world's mutagenicity makes extinction 47\% and 79\% \emph{earlier} while demonstrably having power. The trophic correlate is rejected on the falsifier we nominated for it ourselves: a world engineered down to the surviving run's 9.4\% predator guild dies earlier than its own baseline, so the correlate is not the cause. What remains open is narrower but real. We do not derive \emph{why} barrier geometry sets the capacity it does, only that it does; a steady decline is still consistent with several distinct energetic accounts; and the capacity--branching exchange (\S5.6) is established only within one region of geometry space and is unexplained where it holds. Whether it holds more widely, and what enforces it where it does, is the question we would most want answered, because an exchange with a known mechanism is one a different substrate might evade.
+
+\textbf{The brain axis is a strategy split, not an expensive-tissue niche.} As \S5.5 documents, the cognitive polymorphism is real (frequency-dependence \ensuremath{\checkmark}, valley \ensuremath{\checkmark}) but ``big vs bigger'': the cost-ablation promotes no cheap morph --- it drives extinction, with survivors \emph{larger}-brained. We therefore restrict the strong claim to the body axis and report the brain split as a qualified, narrower bonus.
+
+\textbf{Instrument residuals.} The invasion assay's morph proxy is a static-median threshold; the coexistence-return criterion (\S4.4) is demonstrably robust to the threshold-drift artifact the negative control exposed, but a sharper version would track each GMM component's frequency directly. Hartigan's dip test, named in earlier drafts as the outstanding upgrade, is now implemented (\S4.2) and is reported alongside the valley and GMM-BIC counters; the excess-mass companion statistic is not. The viability floors of \S4.2 are \emph{stipulated} rather than derived --- we justify the values by the two-order-of-magnitude gap between the healthy and collapsed regimes and report their sensitivity, but a principled floor would come from the power of the mixture fit rather than from inspection. The floors also carry a usage hazard we discovered by falling into it (\S5.6): applied as a multiplicative weight rather than as a filter, they smuggle population into the mode count and invert the sign of any correlation against population. We report the corrected scoring and the script that reproduces both. None of these changes the triangulated verdict; all four bound its precision.
+
+\textbf{Rediscovery framing.} This is an in-silico \textbf{demonstration} of a known evolutionary condition (evolutionary branching under disruptive, negative-frequency-dependent selection), not the discovery of a new biological law. We claim the contribution is the \emph{rigor} (a causal invasion assay with a negative control), the \emph{minimal sufficient substrate} (what is the least a world needs before it will radiate), and the \emph{auditability} (bit-reproducibility) --- not novelty of the underlying biology.
+
+\textbf{We are not first to show NFD coexistence in a digital world, nor did we invent the assay.} Cooper \& Ofria (2003) demonstrated stable NFD-maintained coexistence in Avida a decade before this work, via depletable task-resources and a resource-perturbation control; Zaman et al.~(2011) did so via host-parasite coevolution. Our contribution is not NFD coexistence per se but its confirmation in a \emph{task-free, deterministic, continuous energy-physics} substrate using a \emph{rare-morph invasion-from-rarity assay against a monoculture control} rather than a resource perturbation read through a diversity index. The invasion / mutual-invasibility criterion itself is imported from empirical coexistence ecology (Chesson 2000; Siepielski \& McPeek 2010; Hart et al.~2018; Grainger et al.~2019) and adaptive dynamics (Geritz et al.~1998); the novel move is transferring that causal design into a bit-reproducible ALife world and coupling it to the \(\sigma_{\alpha}\)\textless{}\(\sigma_{K}\) ``iff.'' The strong form of the gap claim is therefore hedged: \emph{to our knowledge} no prior deterministic ALife world has done this --- a negative claim over a large literature, not a proof of absence.
+
+\textbf{Scope of the \(\sigma_{\alpha}\) \textless{} \(\sigma_{K}\) condition, and why the paper says ``only when'' rather than ``iff''.} The clean biconditional is the \textbf{Gaussian-kernel} case (competition and resource distributions both Gaussian); non-Gaussian kernels shift the branching threshold (Baptestini et al.~2009), and the canonical derivation additionally assumes a \textbf{well-mixed} population, whereas Chronos is spatially structured --- a setting in which spatial adaptive dynamics shows the location and even the existence of singular strategies can move (Hauert \& Doebeli 2021). Moreover Chronos does not \emph{implement} a Gaussian competition kernel; it induces an \emph{effective} frequency-dependence through a size\ensuremath{\rightarrow}perception access trade-off under patch refugia. Our mapping to the analytic condition is therefore by correspondence --- the world produces the qualitative branching behaviour the condition predicts --- and not by derivation from a coded kernel.
+
+Earlier drafts stated an ``iff'' in the abstract while conceding ``by correspondence'' here, and a theory referee would rightly have read those two sentences against each other. We have removed the mismatch in the only direction the evidence permits: the paper now claims \textbf{necessity within our failure set and sufficiency in the configurations we report} --- ``branches only when'' --- and reserves the biconditional for the Gaussian model where it is actually proved. Converting the correspondence into a derivation requires \emph{measuring} \(\sigma_{\alpha}\) and \(\sigma_{K}\) from realized interactions rather than invoking them, which is a separate piece of work and, to our knowledge, has not been done for any simulated world.
+
+\textbf{r/K is a conceptual anchor, not current consensus.} The ``reproduce-on-surplus \ensuremath{\Rightarrow} r-strategist by architecture'' framing (\S3.3) uses the classical r/K dichotomy (Pianka 1970; MacArthur \& Wilson 1967), which has been substantially revised --- density regulation, rather than the dichotomy itself, is now understood to drive the life-history patterns (Reznick et al.~2002). We use r/K for intuition about the architecture, not as a load-bearing theoretical claim.
+
+\textbf{Explicitly out of scope.} Two capability lines are deliberately excluded and cited as future work rather than partial results: \textbf{anticipation / an evolved time-sense} (three independent pressure levers --- spatial phase-spread, winter depth, onset abruptness --- each returned null; the arc's conclusion is that anticipation is gated behind \emph{substrate} changes, not world-pressure) and \textbf{mimicry / signal deception} (afforded-but-not-taken). Their nulls are real findings but belong to a separate paper; nothing in the radiation result depends on them.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Discussion \& Conclusion}\label{discussion-conclusion}
+
+\textbf{The general claim, restated.} Open-ended radiation requires a reason to be rare. A population does not diversify because a trait is made costly, consequential, or elaborate; it diversifies only when \emph{being common is a disadvantage} --- when the competition kernel is narrower than the resource distribution and rarity becomes an advantage. The single law \(\sigma_{\alpha}\) \textless{} \(\sigma_{K}\) re-reads our entire failure history: every soft-cost lever failed because a frequency-blind cost merely relocates the one best generalist, and bare body size failed because speed and attack are unitary-performance traits that pay the same regardless of who else exists. \textbf{You cannot tax a generalist into a specialist.}
+
+\textbf{Why perception was the missing piece --- the transferable design lesson.} The result turns on a specific move: coupling a trait to \emph{access} rather than to raw performance. Speed and attack made a bigger cell better \emph{in isolation}; perception made a bigger cell interact with a \emph{different} set of neighbours and resources --- and that is what converts a unitary trait into a frequency-dependent one. The generalizable claim for anyone building a world that ought to radiate: \textbf{do not ask whether your trait is consequential; ask whether it changes \emph{who the organism competes with}.} Consequence without frequency-structure produces a better generalist; consequence coupled to interaction structure produces a branch. And do not stack a soft cost on top of the hard lever --- three times, taxing far-sight over-corrected the world back to monoculture (\S5.2). The hard structure is load-bearing; a soft cost bolted onto it only removes the peak it was meant to balance.
+
+\textbf{The methodological contribution (the most portable part).} The result is only trustworthy because we built the instrument that could kill it. A snapshot mode-count cannot distinguish a maintained niche from frozen drift or a transient; a rare-morph invasion assay can, because it \emph{manipulates} frequency and reads the causal response. Crucially, the \textbf{negative control caught us}: the first verdict fired on a monoculture, and only requiring coexistence-return (not mere rebound) separated a true niche from a threshold artifact. The transferable rule for ALife diversity claims generally: \textbf{demonstrate, do not narrate --- perturb the system and predict the response in advance, and build the control that can reject your favorite result before you believe it.} Snapshot \ensuremath{\neq} truth; time-average, and let the instrument overrule the story.
+
+\textbf{What determinism buys, and what it does not.} Chronos is bit-reproducible on a given platform: a fixed seed reproduces the world to the hash (\texttt{212a0af86024aef6}), and every instrument is pure-observation, verified by the anchor surviving each addition unchanged. Two concrete things follow. The invasion assay and its control differ in exactly one manipulated variable under an identical seed, which is a cleanliness of comparison that a stochastic platform can only approach by averaging. And a reader can rerun the claim rather than trust the run.
+
+It is worth being precise about the size of this, because it is easy to oversell and an earlier draft did. \textbf{Determinism buys auditability, not validity.} A reproducible artifact can be reproducibly wrong, and we have the demonstration in-house: the false positive of \S4.4 was perfectly bit-reproducible, and reproducing it a thousand times would have produced the same wrong answer a thousand times. What corrected it was not the hash but the control. \S5.6 makes the same point on a longer timescale --- the 100k verdicts are bit-reproducible and were nonetheless taken on a population heading to extinction. Determinism is what let us find that quickly and prove it was the same world; it is not what told us to look.
+
+So we make the smaller claim, and think it is the more defensible one: determinism is an \emph{engineering property that improves the causal design}, and the falsifier carries the epistemology. What the field's diversity claims most need is not that runs be reproducible but that they be \textbf{refutable} --- accompanied by a control that could have rejected them, and by a horizon long enough to have caught them out. Reproducibility makes refutation cheap, which is why we recommend it, and that is the whole of the argument.
+
+\textbf{Forward.} \S5.6 makes the priority unambiguous, because the same experiment now answers two questions at once. Within the region we characterized, tuning barrier geometry buys population at the cost of branching; outside it, a pre-registered grid did not confirm the relation. Either way the more interesting move is a substrate that does not levy the charge. A refugia-independent source of negative frequency-dependence --- a size-structured resource kernel with size-gated, separately-depletable classes, the canonical finch-beak mechanism and the purest \(\sigma_{\alpha}\)\textless{}\(\sigma_{K}\) lever available --- would show the law does not depend on sharp spatial barriers \emph{and} would remove the structure that caps carrying capacity and empties the world. It is also the sharpest available test of whether the capacity--branching exchange is a fact about Chronos or a fact about frequency-dependence bought with space: if the trade-off persists when the barrier is gone, it belongs to the design pattern and not to our implementation of it, which would be the more important finding of the two. One caution belongs with it, since it is the sharpest instance of the Substrate Law in this programme: access as a smooth physical function of body size is substrate, but resource-class boundaries drawn where the morphs are already known to sit would be carving the niches one then ``discovers''. Two guards make the difference testable rather than rhetorical --- define access continuously with no discontinuity at the observed morph boundary, and run the same substrate on seeds whose morphs sit elsewhere and on the k=0 anchor where no split exists. Nearer term and much cheaper: extend the eighteen-cell geometry sweep of \S5.6 into the enrichment--hardness plane, so that the exchange is measured as a curve rather than a correlation, and test whether an \emph{intermittent} barrier does what a permanent one cannot, since intermediate disturbance is a condition for evolutionary branching in patchy habitats and press and pulse are known to act differently on transient dynamics. Measuring \(\sigma_{\alpha}\) and \(\sigma_{K}\) directly, rather than invoking them, is the work that would convert \S2.4's correspondence into a derivation. Beyond radiation, the substrate that produced these morphs has already begun to show the \emph{next} layer --- passive seasonal storage emerging on a plastic body, a reactive precursor to the anticipation the pressure-lever line could not force --- suggesting that the interesting capabilities are gated behind substrate structure, not behind harsher weather.
+
+\textbf{Conclusion.} Given a minimal world with an energy budget, a heritable sense\ensuremath{\rightarrow}act controller, and no assigned task, a single ancestor will split into coexisting kinds --- but only when the world gives the rare a reason to persist. Radiation is not bought with cost, longevity, food, or time; it is bought with frequency structure. And in this substrate it is bought on credit, at a price we can now quote. The structure that makes rarity pay is the same structure that caps what the world can carry, and within the configurations we characterized --- across seed, enrichment and barrier geometry --- population and branching trade against each other rather than co-vary; a wider pre-registered geometry grid did not confirm that this exchange is general. So the radiation is real, causally maintained, and temporary, and only a manipulation plus a long run can distinguish those three from each other. That is the result we would most want another builder to take: not that we found a radiation, but what it costs to be allowed to say so --- a control that could have rejected it, and a horizon long enough to have caught it out.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Reproducibility statement}\label{reproducibility-statement}
+
+Chronos is deterministic: a fixed seed reproduces a bit-identical world (world-hash anchor \texttt{212a0af86024aef6}, verified bit-identical across all reported experiments; the \texttt{-\/-check} determinism gate passes throughout). Because the controller, the metabolism and the seasonal field call the platform's floating-point maths library, bit-identity holds per platform: the anchors reproduce on macOS on Apple silicon, while a Linux x86-64 build passes \texttt{-\/-check} but yields different world-hashes. All measurement instruments are pure-observation. Best configuration: \texttt{rules/exp\_v6\_patch\_percept.toml}. Evidence CSVs: \texttt{chronos/findings/v6\_D\_*} (\S5.1--\S5.5) and \texttt{chronos/findings/v7\_*} (\S5.6: \texttt{v7\_verify/} the 4\ensuremath{\times}1M runs, \texttt{v7\_extinction\_control/} the four-configuration control, \texttt{v7\_grids/} the pre-registered follow-up sweeps with their grids declared before execution, and \texttt{v7\_gridE/} the wider pre-registered grid).
+
+A command per claim is given in \texttt{paper/REPRODUCE.md}. Every experimental configuration is a committed \textbf{one-key delta} from the reporting config, so what an arm changes can be read off a diff rather than trusted; the reporting config also carries the \S4.2 viability floors, so running the paper's own config reproduces the paper's own verdicts rather than the unfloored ones. Two traps are documented there because we fell into both while verifying: \S5's verdicts are called at different horizons (100k for \S5.1--\S5.3 and \S5.5, 40k for \S5.4, 1M for \S5.6), and the counters reported in \S5.2 and \S5.6 are \textbf{time-averages over the post-warmup samples}, not the end-of-run snapshot the terminal prints.
+
+Three reproduction notes. First, \S5.6's extinctions were verified across a toolchain change: the finding was made with a pre-built binary and then reproduced tick-for-tick from a fresh source build, with both anchor hashes confirmed bit-identical beforehand, so the reported numbers do not depend on a particular compiled artifact. Second, the instruments added for \S4.2 (Hartigan's dip, the viability floors) and the substrate knob used in the follow-up sweeps are all inert at their defaults and were verified to leave both anchors unchanged when enabled, which is the operational meaning of ``pure observation'' in this paper. Third, the split verdict requires the two morph counters to \textbf{agree}, matching \S4.2 and the pre-registered grid scorer; an earlier build certified a split on either counter alone, which, given the sample-size artifact of \S4.2, meant GMM-BIC could certify one by itself in a large population. Both anchors are bit-identical across that change. Code, configurations and evidence are at https://github.com/DVLevin/chronos-paper1 under an MIT licence.
+
+\subsection{Figures}\label{figures}
+
+\emph{Canonical figures are Dima's matplotlib set in \texttt{figures/}; this manuscript references them.}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig1_radiation.png}
+\caption{The radiation (\texttt{figures/fig1\_radiation.png}) --- size trace + the triangulated morph-count time-series: a ~2.5-morph structure sustained across the 100k window --- which \S5.6 shows is roughly the first 40\% of this seed's life, not a permanent state.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig2_invasion.png}
+\caption{The invasion assay (keystone) (\texttt{figures/fig2\_invasion.png}) --- cull-to-5\% -> rebound (real morph) vs fixation (monoculture control) vs extinction (intermediate valley).}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig3_doseresponse.png}
+\caption{Dose-response, durability \& cost-ablation (\texttt{figures/fig3\_doseresponse.png}) --- the k dose-response; the split holds 40k->100k; no cheap brain morph to promote. (Needs regenerating: the seed count is now the 8-seed battery of \S5.2 --- 3 of 7 under the viability floors, not 3/4.).}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig4_substrate.png}
+\caption{The substrate schematic (\texttt{figures/fig4\_substrate.png}).}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/fig5_transient.png}
+\caption{The bounded transient (\texttt{figures/fig5\_transient.png}) --- \S5.6. (a) the four reported seeds run to 1M, rolling-median over the raw per-500-tick series, with the 100k verdict line and the four extinction ticks marked; (b) the four-configuration control, showing the perception lever is not the cause and the only survivor is the barrier-free world. Real logged data throughout; extinction ticks read from the CSVs.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/figS_resource_ablations.png}
+\caption{Supplementary (\texttt{figures/figS\_resource\_ablations.png}, Claude-built): the resource/age ablations --- \texttt{max\_age x10} no-change vs \texttt{photo\_gain x10} (food glut: 5x cells, longer life, split erodes). Numbers regenerated this session; feeds the corrected \S5.4. Fold into Fig 3 as a 4th panel if wanted.}
+\end{figure}
+
+\nocite{*}
+
+\bibliography{references}
+
+\end{document}

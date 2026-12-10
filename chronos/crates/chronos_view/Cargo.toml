@@ -1,0 +1,13 @@
+[package]
+name = "chronos_view"
+version = "0.1.0"
+edition = "2021"
+description = "Chronos City live viewer — a window onto the deterministic core. Disposable; the core is the keeper."
+
+[[bin]]
+name = "chronos_view"
+path = "src/main.rs"
+
+[dependencies]
+chronos_core = { path = "../chronos_core" }
+macroquad = "0.4"
